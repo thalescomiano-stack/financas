@@ -256,12 +256,56 @@ textarea.inp{resize:vertical;min-height:58px}
 .cacoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .cacoes .btn{font-size:14.5px;padding:13px 8px}
 .carro-svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 6px}
+.carro-foto{display:block;width:100%;max-width:440px;height:auto;margin:-4px auto 10px;filter:drop-shadow(0 12px 14px rgba(0,0,0,.30))}
+/* Pendências */
+.pend-ban{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0 4px;padding:13px 14px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);border:1px solid color-mix(in srgb,var(--brand) 35%,transparent)}
+.pend-ban .pb-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--b1),var(--b2));box-shadow:var(--shadow-acc)}
+.pend-ban .pb-tx{flex:1;min-width:0}
+.pend-ban .pb-tx b{display:block;font-weight:700}
+.pend-ban .pb-tx small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pend-ban .pb-ch{font-size:24px;color:var(--muted);line-height:1}
+.pvolta{display:inline-block;margin:6px 2px 8px;font-size:14px}
+.ptag{font-style:normal;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--amber);background:color-mix(in srgb,var(--amber) 16%,transparent);padding:2px 6px;border-radius:6px;vertical-align:2px}
+.ptag.rep{color:var(--muted);background:var(--card2);text-transform:none;letter-spacing:0;font-weight:600}
+.paprende .link{font-size:12.5px;padding:0}
+.item .vl.mut{color:var(--muted);font-weight:600}
+.precebido{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 14px;font-size:13px}
+.precebido summary{cursor:pointer;color:var(--muted);font-weight:600}
+.precebido div{margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.45;word-break:break-word}
+.pavisa{background:color-mix(in srgb,var(--amber) 14%,transparent);color:var(--amber);border-radius:12px;padding:9px 12px;margin:-4px 0 14px;font-size:13px;font-weight:600}
+.paprende{color:var(--muted);font-size:12.5px;margin:-6px 2px 14px}
+/* Barra de baixo com Outros (Viagens e Cachorros) */
+.top h1{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--card);box-shadow:var(--shadow);flex:none}
+.hbtn svg{width:21px;height:21px}
+.hbtn.on{color:var(--acc-tx)}
+.gov{position:fixed;inset:0;z-index:31;background:transparent;display:none}
+.gov.on{display:block}
+.gav{position:fixed;z-index:32;right:max(12px,calc(50% - 300px));bottom:calc(86px + env(safe-area-inset-bottom));width:210px;background:var(--card);border-radius:18px;box-shadow:var(--shadow-nav);padding:8px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .16s,transform .16s}
+.gav.on{opacity:1;transform:none;pointer-events:auto}
+.gav .gtit{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 10px 6px}
+.gi{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 12px;border-radius:12px;font-weight:600;color:var(--text);text-align:left}
+.gi svg{width:22px;height:22px;flex:none;color:var(--muted)}
+.gi.on{background:var(--red-soft);color:var(--acc-tx)}
+.gi.on svg{color:var(--acc-tx)}
+/* Cachorros: fotos (ou inicial) para escolher */
+.kavs{display:grid;grid-template-columns:repeat(2,1fr);justify-items:center;align-items:start;gap:14px 10px;padding:8px 4px 16px}
+.kavb.todos{grid-column:1/-1}
+.kavb{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none;color:var(--muted);font-weight:700;font-size:15px}
+.kavb .kav{outline:4px solid transparent;outline-offset:3px;transition:outline-color .15s}
+.kavb.on{color:var(--text)}
+.kavb.on .kav{outline-color:var(--brand)}
+.kav{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;overflow:hidden;flex:none}
+.kav img{width:100%;height:100%;object-fit:cover}
+.kav:has(img){background:var(--card2)}
+.kavb.sm .kav{outline:0}
 </style>
 </head>
 <body>
 <div class="app">
   <div id="demo"></div>
   <header class="top">
+    <button class="hbtn" id="homeBtn" data-act="nav" data-v="inicio" aria-label="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
     <h1 id="titulo">Finanças</h1>
     <div class="mes" id="mesBox">
       <button data-act="mes" data-d="-1" aria-label="Mês anterior">‹</button>
@@ -275,14 +319,16 @@ textarea.inp{resize:vertical;min-height:58px}
 
 <nav class="nav">
   <div class="nav-in">
-    <button data-act="nav" data-v="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
     <button data-act="nav" data-v="lanc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Lançamentos</button>
-    <button data-act="novo" class="fab" aria-label="Novo lançamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button data-act="nav" data-v="patri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Patrimônio</button>
+    <button data-act="novo" class="fab" aria-label="Novo lançamento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button data-act="nav" data-v="carro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-4.5L5.2 7.6A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.1L21 12.5V17h-2"/><path d="M3 12.5h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>Carro</button>
+    <button data-act="gAbrir" id="outrosBtn" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Outros</button>
   </div>
 </nav>
 
+<div class="gov" id="gov" data-act="gFechar"></div>
+<div class="gav" id="gav" role="menu" aria-label="Outros"></div>
 <div class="ov" id="ov" data-act="fechar"></div>
 <section class="sheet" id="sheet" aria-modal="true" role="dialog"></section>
 <div class="toast" id="toast"></div>
@@ -497,12 +543,12 @@ function render() {
   if (!S.dados) return;
   lerCores();
   document.getElementById('mesLbl').textContent = ymLabel(S.mes);
-  document.getElementById('mesBox').style.visibility = (S.view === 'mais' || S.view === 'carro') ? 'hidden' : 'visible';
+  document.getElementById('mesBox').style.visibility = (S.view === 'mais' || S.view === 'carro' || S.view === 'pend' || S.view === 'viagens' || S.view === 'cachorros') ? 'hidden' : 'visible';
   document.getElementById('cfgBtn').classList.toggle('on', S.view === 'mais');
   document.querySelectorAll('.nav-in [data-act="nav"]').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
-  const titulos = { inicio: 'Olá 👋', lanc: 'Lançamentos', patri: 'Patrimônio', carro: 'Carro', mais: 'Ajustes' };
+  const titulos = { inicio: 'Olá 👋', lanc: 'Lançamentos', patri: 'Patrimônio', carro: 'Carro', mais: 'Ajustes', pend: 'Pendências', viagens: 'Viagens', cachorros: 'Cachorros' };
   document.getElementById('titulo').textContent = titulos[S.view];
-  const html = S.view === 'inicio' ? telaInicio() : S.view === 'lanc' ? telaLanc() : S.view === 'patri' ? telaPatri() : S.view === 'carro' ? telaCarro() : telaMais();
+  const html = S.view === 'inicio' ? telaInicio() : S.view === 'lanc' ? telaLanc() : S.view === 'patri' ? telaPatri() : S.view === 'carro' ? telaCarro() : S.view === 'pend' ? telaPend() : S.view === 'viagens' ? telaViagens() : S.view === 'cachorros' ? telaCaes() : telaMais();
   const v = document.getElementById('view');
   v.innerHTML = '<div class="fade">' + html + '</div>';
 }
@@ -511,7 +557,7 @@ function telaInicio() {
   const ym = S.mes, r = resumo(ym);
   const uso = r.rec > 0 ? Math.min(1, r.desp / r.rec) : (r.desp > 0 ? 1 : 0);
   const cats = Object.keys(r.cats).map(function (k) { return [k, r.cats[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
-  let h = '<section class="hero"><div class="lbl">Saldo de ' + esc(MESES[+ym.slice(5, 7) - 1]) + '</div>' +
+  let h = pBanner() + '<section class="hero"><div class="lbl">Saldo de ' + esc(MESES[+ym.slice(5, 7) - 1]) + '</div>' +
     '<div class="val">' + brl(r.saldo) + '</div><div class="row">' +
     '<div class="pill"><span class="ic">↑</span><div><small>Receitas</small><b>' + brl(r.rec) + '</b></div></div>' +
     '<div class="pill"><span class="ic">↓</span><div><small>Despesas</small><b>' + brl(r.desp) + '</b></div></div></div>' +
@@ -734,7 +780,7 @@ function telaMais() {
     '<section class="card"><h2>Categorias</h2>' + Object.keys(conf.categorias).map(function (c) {
       return '<div style="margin-bottom:12px"><b>' + esc((ICON_CAT[c] || '🧾') + ' ' + c) + '</b><div style="color:var(--muted);font-size:13.5px;margin-top:3px">' + esc(conf.categorias[c].join(' · ')) + '</div></div>';
     }).join('') + '<div style="color:var(--muted);font-size:13px">Para criar novas opções, use “+ Nova” no próprio formulário de lançamento.</div></section>' +
-    '<section class="card"><h2>Dados</h2><button class="btn sec" data-act="recarregar">🔄 Recarregar da planilha</button>' +
+    pAjustes() + '<section class="card"><h2>Dados</h2><button class="btn sec" data-act="recarregar">🔄 Recarregar da planilha</button>' +
     '<div style="color:var(--muted);font-size:12.5px;margin-top:10px">Tudo o que você lança aqui vai direto para a planilha Controle Financeiro.</div></section>' +
     (MODO === 'api' ? '<section class="card"><h2>Este aparelho</h2><button class="btn sec" data-act="conexao">Trocar link ou chave</button>' +
       '<button class="btn del" data-act="desconectar">Desconectar este aparelho</button>' +
@@ -1273,6 +1319,29 @@ function cTelaDocs() {
     '<div class="nota">Valores, vencimentos e números ficam para você preencher. IPVA, licenciamento, seguro e multas pagos entram no gasto do ano.</div>';
 }
 
+/* =====================================================================
+ * Fotos (carro e cachorros): vêm do Apps Script pela chave, uma vez, e
+ * ficam guardadas neste aparelho. Só baixam de novo quando a versão muda.
+ * ===================================================================== */
+const FOTOS_KEY = 'financas-fotos-v1';
+const RE_FOTO = /^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+$/;
+let FOTOS = { v: '', f: {} };
+try { const x = JSON.parse(localStorage.getItem(FOTOS_KEY) || 'null'); if (x && x.f && typeof x.v === 'string') FOTOS = x; } catch (e) {}
+/** Foto pela chave (carro, amora, ze, todos) ou já em data:image. Devolve '' se não houver. */
+function fotoDe(k) {
+  if (!k) return '';
+  const v = RE_FOTO.test(k) ? k : (Object.prototype.hasOwnProperty.call(FOTOS.f, k) ? String(FOTOS.f[k]) : '');
+  return RE_FOTO.test(v) ? v : '';
+}
+const _receberFotos = receber;
+receber = function (dados) {
+  if (dados && dados.fotos && typeof dados.fotos === 'object') {
+    FOTOS = { v: String(dados.fotosVersao || ''), f: dados.fotos };
+    try { localStorage.setItem(FOTOS_KEY, JSON.stringify(FOTOS)); } catch (e) {}
+  }
+  if (dados) delete dados.fotos;
+  return _receberFotos(dados);
+};
 function cTelaVeic(v) {
   const it = [
     ['Modelo', [v.marca, v.modelo, v.versao].filter(Boolean).join(' ')], ['Cor', v.cor], ['Ano', [v.ano_fab, v.ano_mod].filter(function (x) { return x != null; }).join('/')],
@@ -1281,10 +1350,11 @@ function cTelaVeic(v) {
     ['FIPE', v.fipe != null ? brl(v.fipe) + (v.fipe_ref ? ' (' + v.fipe_ref + ')' : '') : ''], ['Oficina', v.oficina], ['Observação', v.obs]
   ].filter(function (x) { return x[1] !== '' && x[1] != null; });
   const R = cRec();
-  return '<section class="card"><svg class="carro-svg" viewBox="0 0 320 140" role="img" aria-label="Desenho do carro">' +
+  const foto = v.id === ((S.carro.veiculos || [])[0] || {}).id ? fotoDe('carro') : ''; // foto do primeiro veículo (vem do Apps Script); sem foto, o desenho
+  return '<section class="card">' + (foto ? '<img class="carro-foto" src="' + foto + '" alt="Foto do carro">' : '<svg class="carro-svg" viewBox="0 0 320 140" role="img" aria-label="Desenho do carro">' +
     '<path d="M30 95 L45 70 Q60 52 95 50 L190 48 Q215 48 235 66 L262 86 Q290 90 295 100 L295 108 L25 108 Z" style="fill:var(--card2);stroke:var(--muted)" stroke-width="2"/>' +
     '<path d="M98 56 L185 54 Q205 54 222 70 L100 72 Z" style="fill:var(--muted)"/><rect x="25" y="100" width="270" height="6" style="fill:var(--brand)"/>' +
-    '<circle cx="80" cy="110" r="20" style="fill:var(--text)"/><circle cx="80" cy="110" r="9" style="fill:var(--card2)"/><circle cx="240" cy="110" r="20" style="fill:var(--text)"/><circle cx="240" cy="110" r="9" style="fill:var(--card2)"/></svg>' +
+    '<circle cx="80" cy="110" r="20" style="fill:var(--text)"/><circle cx="80" cy="110" r="9" style="fill:var(--card2)"/><circle cx="240" cy="110" r="20" style="fill:var(--text)"/><circle cx="240" cy="110" r="9" style="fill:var(--card2)"/></svg>') +
     '<table class="ativo-tb">' + it.map(function (x) { return '<tr><td><small>' + esc(x[0]) + '</small></td><td><b>' + esc(x[1]) + '</b></td></tr>'; }).join('') +
     (cLinkOk(v.pasta_url) ? '<tr><td><small>Comprovantes</small></td><td><a class="link" href="' + esc(v.pasta_url) + '" target="_blank" rel="noopener noreferrer">Abrir pasta</a></td></tr>' : '') + '</table></section>' +
     '<div class="cacoes"><button class="btn sec" data-act="cnovo" data-k="ck">Atualizar km</button><button class="btn sec" data-act="cabrir" data-k="cv" data-id="' + esc(v.id) + '">Editar dados</button></div>' +
@@ -1616,12 +1686,715 @@ function carregar(avisar) {
   }
   const t = document.getElementById('titulo');
   if (S.dados && t) t.insertAdjacentHTML('beforeend', '<span class="sync" title="Sincronizando"></span>');
-  return api('getDados').then(function (d) { receber(d); if (avisar) toast('Dados atualizados'); })
+  return api('getDados', FOTOS.v).then(function (d) { receber(d); if (avisar) toast('Dados atualizados'); })
     .catch(function (e) {
       if (!S.dados) document.getElementById('view').innerHTML = '<section class="card"><div class="vazio"><span class="big">⚠️</span>' + esc(e.message || 'Não consegui abrir a planilha.') + '<br><br><button class="btn pri" data-act="recarregar">Tentar de novo</button>' + (MODO === 'api' ? '<button class="btn sec" data-act="conexao" style="margin-top:10px">Trocar link ou chave</button>' : '') + '</div></section>';
       else { render(); toast(e.message || 'Sem conexão com a planilha.', true); }
     });
 }
+
+/* =====================================================================
+ * Navegação: Início no topo; embaixo Lançamentos, Patrimônio, botão +,
+ * Carro e Outros (Viagens e Cachorros).
+ * ===================================================================== */
+const G_SVG = {
+  lanc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+  patri: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>',
+  outros: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+  carro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3v-4.5L5.2 7.6A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.1L21 12.5V17h-2"/><path d="M3 12.5h18"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5"/></svg>',
+  viagens: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5a2.1 2.1 0 0 0-3-3L13 8 4.8 6.2a.5.5 0 0 0-.5.2l-.6.6a.5.5 0 0 0 .1.8L10 11l-2.5 2.5H5l-1 1 3 2 2 3 1-1v-2.5L12.5 14l3.2 6.1a.5.5 0 0 0 .8.1l.6-.6a.5.5 0 0 0 .2-.4z"/></svg>',
+  cachorros: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="10" r="2.2"/><circle cx="9.5" cy="5.8" r="2.2"/><circle cx="14.5" cy="5.8" r="2.2"/><circle cx="18.5" cy="10" r="2.2"/><path d="M12 11.5c-3 0-6 3.6-6 6.3 0 1.6 1.2 2.4 2.7 2.4 1.3 0 2.1-.7 3.3-.7s2 .7 3.3.7c1.5 0 2.7-.8 2.7-2.4 0-2.7-3-6.3-6-6.3z"/></svg>',
+  seta: '<svg class="gseta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+};
+const G_MAIS = [['viagens', 'Viagens'], ['cachorros', 'Cachorros']];
+/* Barra de baixo: Lançamentos, Patrimônio, botão +, Carro e Outros.
+ * Outros abre um menu pequeno acima da barra com Viagens e Cachorros. */
+function desenharGaveta() {
+  const v = S.view, noMais = G_MAIS.some(function (x) { return x[0] === v; });
+  const ob = document.getElementById('outrosBtn');
+  if (ob) { ob.classList.toggle('on', noMais || !!S.gAberto); ob.setAttribute('aria-expanded', String(!!S.gAberto)); }
+  document.getElementById('gav').innerHTML = '<div class="gtit">Outros</div>' +
+    G_MAIS.map(function (x) { return '<button class="gi' + (v === x[0] ? ' on' : '') + '" role="menuitem" data-act="gNav" data-v="' + x[0] + '">' + G_SVG[x[0]] + '<span>' + x[1] + '</span></button>'; }).join('');
+  document.getElementById('homeBtn').classList.toggle('on', v === 'inicio');
+}
+function gFechar() {
+  S.gAberto = false;
+  document.getElementById('gav').classList.remove('on'); document.getElementById('gov').classList.remove('on');
+  if (S.dados) desenharGaveta();
+}
+function telaEmConstrucao(nome, icone, ideias) {
+  return '<section class="card"><div class="vazio"><span class="big">' + icone + '</span><b style="display:block;color:var(--text);font-size:16px;margin-bottom:6px">' + nome + ' em construção</b>' + ideias + '</div></section>' +
+    '<div class="nota">Esta aba entra numa próxima versão, depois que você disser o que quer controlar nela.</div>';
+}
+const _renderBase = render;
+render = function () { _renderBase(); if (S.dados) desenharGaveta(); };
+Object.assign(ACT, {
+  gAbrir: function () {
+    if (S.gAberto) { gFechar(); return; }
+    S.gAberto = true;
+    document.getElementById('gav').classList.add('on'); document.getElementById('gov').classList.add('on'); desenharGaveta();
+  },
+  gFechar: function () { gFechar(); },
+  gNav: function (el) { S.view = el.dataset.v; if (S.view === 'viagens') S.vsel = null; gFechar(); render(); window.scrollTo(0, 0); }
+});
+/* =====================================================================
+ * Viagens: cada viagem com datas, voos e despesas. Cada despesa pode
+ * ficar só na viagem ou entrar também nas despesas gerais (como no carro).
+ * ===================================================================== */
+const V_TIPOS = ['Passagens', 'Hotel', 'Alimentação', 'Passeios', 'Transporte', 'Seguro', 'Compras', 'Outros'];
+const V_ICON = { 'Passagens': '✈️', 'Hotel': '🏨', 'Alimentação': '🍽️', 'Passeios': '📸', 'Transporte': '🚕', 'Seguro': '🛡️', 'Compras': '🛍️' };
+function vDados() { return (S.dados && S.dados.viagens) || { viagens: [], despesas: [] }; }
+function vAchar(id) { return vDados().viagens.filter(function (x) { return x.id === id; })[0]; }
+function vDespesas(id) { return vDados().despesas.filter(function (x) { return x.viagem_id === id; }).sort(function (a, b) { return (a.data || '').localeCompare(b.data || ''); }); }
+function vTotal(id) { return vDespesas(id).reduce(function (s, x) { return s + (x.valor || 0); }, 0); }
+function vNoites(v) { return v.ida && v.volta ? Math.max(0, Math.round((cParse(v.volta) - cParse(v.ida)) / 864e5)) : 0; }
+function vPeriodo(v) {
+  if (!v.ida) return 'Sem data';
+  const n = vNoites(v);
+  return dataBR(v.ida).slice(0, 5) + (v.volta ? ' a ' + dataBR(v.volta) : '/' + v.ida.slice(0, 4)) + (n ? ' · ' + n + (n === 1 ? ' noite' : ' noites') : '');
+}
+function vStatus(v) {
+  const h = S.dados.hoje;
+  if (!v.ida) return cTag('mut', 'Sem data');
+  if (v.volta && v.volta < h) return cTag('mut', 'Realizada');
+  if (v.ida <= h) return cTag('ok', 'Em andamento');
+  const d = Math.round((cParse(v.ida) - cParse(h)) / 864e5);
+  return cTag('soon', d === 1 ? 'Amanhã' : 'Em ' + d + ' dias');
+}
+function vLigada(x) { return !!(x && x.despesa_id && S.dados.despesas.some(function (d) { return d.id === x.despesa_id; })); }
+function vCatDespesa() {
+  const cats = S.dados.config.categorias, subs = cats['Lazer'] || [];
+  if (subs.indexOf('Viagens') >= 0) return ['Lazer', 'Viagens'];
+  if (cats['Lazer']) return ['Lazer', subs[0] || ''];
+  return ['Outros', (cats['Outros'] || [])[0] || ''];
+}
+function vVooTexto(v, k) {
+  const o = v[k + '_de'], d = v[k + '_para'];
+  if (!o && !d) return '';
+  return (o || '?') + ' ' + (v[k + '_sai'] || '') + ' → ' + (d || '?') + ' ' + (v[k + '_chega'] || '');
+}
+
+function telaViagens() {
+  const D = vDados();
+  if (S.vsel && vAchar(S.vsel)) return vTelaDetalhe(vAchar(S.vsel));
+  S.vsel = null;
+  const lista = D.viagens.slice().sort(function (a, b) {
+    const h = S.dados.hoje, fa = (a.volta || a.ida || '') < h, fb = (b.volta || b.ida || '') < h;
+    return fa !== fb ? (fa ? 1 : -1) : fa ? (b.ida || '').localeCompare(a.ida || '') : (a.ida || '').localeCompare(b.ida || '');
+  });
+  const ano = S.dados.hoje.slice(0, 4), noAno = D.viagens.filter(function (v) { return (v.ida || '').slice(0, 4) === ano; });
+  let h = '<section class="card"><h2>Viagens <button class="link" data-act="vNova">+ Nova viagem</button></h2>' +
+    (lista.length ? lista.map(function (v) {
+      return '<button class="item" data-act="vAbrir" data-id="' + esc(v.id) + '">' + bolha('✈️', PALETA[0] || '#2f6f9f') +
+        '<span class="tx"><b>' + esc(v.nome) + '</b><small>' + esc(vPeriodo(v)) + '</small></span>' +
+        '<span class="vl">' + brl(vTotal(v.id)) + '<small>' + vStatus(v) + '</small></span></button>';
+    }).join('') : '<div class="vazio"><span class="big">🧳</span>Nenhuma viagem ainda. Toque em + Nova viagem.</div>') + '</section>';
+  if (noAno.length) h += '<div class="nota">' + noAno.length + (noAno.length > 1 ? ' viagens' : ' viagem') + ' em ' + ano + ', somando ' + brl(noAno.reduce(function (s, v) { return s + vTotal(v.id); }, 0)) + '.</div>';
+  return h;
+}
+
+function vTelaDetalhe(v) {
+  const L = vDespesas(v.id), tot = vTotal(v.id), ger = L.filter(vLigada).reduce(function (s, x) { return s + x.valor; }, 0);
+  const voos = [['ida', 'Ida', v.ida], ['volta', 'Volta', v.volta]].filter(function (x) { return vVooTexto(v, x[0]); });
+  let h = '<button class="link pvolta" data-act="vVoltar">‹ Viagens</button>' +
+    '<section class="hero"><div class="lbl">' + esc(v.nome) + '</div><div class="val">' + brl(tot) + '</div><div class="row">' +
+    '<div class="pill"><span class="ic">📅</span><div><small>Período</small><b>' + esc(vPeriodo(v)) + '</b></div></div>' +
+    '<div class="pill"><span class="ic">↓</span><div><small>Nas despesas gerais</small><b>' + brl(ger) + '</b></div></div></div></section>';
+  if (voos.length) h += '<section class="card"><h2>Voos</h2>' + voos.map(function (x) {
+    return '<div class="item">' + bolha('✈️', PALETA[0] || '#2f6f9f') + '<span class="tx"><b>' + esc(vVooTexto(v, x[0])) + '</b><small>' + esc(x[1] + (x[2] ? ' · ' + dataBR(x[2]) : '')) + '</small></span></div>';
+  }).join('') + '</section>';
+  h += '<section class="card"><h2>Despesas da viagem <button class="link" data-act="vNovaDesp">+ Despesa</button></h2>' +
+    (L.length ? L.map(function (x) {
+      const lig = vLigada(x);
+      return '<button class="item" data-act="vAbrirDesp" data-id="' + esc(x.id) + '">' + bolha(V_ICON[x.desc] || '🧾', PALETA[3] || '#b7791f') +
+        '<span class="tx"><b>' + esc(x.desc) + '</b><small>' + esc([x.obs, x.data ? dataBR(x.data) : ''].filter(Boolean).join(' · ')) + '</small></span>' +
+        '<span class="vl">' + brl(x.valor) + '<small>' + (lig ? 'nas despesas' + (x.parcelas > 1 ? ' em ' + x.parcelas + 'x' : '') : 'só na viagem') + '</small></span></button>';
+    }).join('') + '<div class="calc" style="margin-top:10px"><span>Total</span><span>' + brl(tot) + '</span></div>' : '<div class="vazio">Nenhuma despesa lançada nesta viagem.</div>') + '</section>';
+  if (v.obs) h += '<section class="card"><h2>Observação</h2><div class="sub" style="margin:0">' + esc(v.obs) + '</div></section>';
+  h += '<div class="cacoes"><button class="btn sec" data-act="vEditar">Editar viagem</button><button class="btn sec" data-act="vNovaDesp">+ Despesa</button></div>';
+  return h;
+}
+
+/* Formulários (mesma folha dos lançamentos) */
+function vNovoForm(kind, ref) {
+  const d = S.dados, hoje = d.hoje;
+  if (kind === 'vv') return Object.assign({ kind: 'vv', id: '', nome: '', ida: '', volta: '', ida_de: '', ida_sai: '', ida_para: '', ida_chega: '', volta_de: '', volta_sai: '', volta_para: '', volta_chega: '', obs: '' }, ref ? JSON.parse(JSON.stringify(ref)) : {});
+  const F = { kind: 'vd', id: '', viagem_id: S.vsel, desc: '', cents: 0, data: hoje, obs: '', geral: false, parcelas: 1,
+    resp: maisUsado(d.despesas, 'resp', d.config.responsaveis[0] || ''), forma: maisUsado(d.despesas, 'forma', d.config.formas[0] || ''), despesa_id: '' };
+  if (ref) {
+    Object.assign(F, { id: ref.id, viagem_id: ref.viagem_id, desc: ref.desc, cents: Math.round((ref.valor || 0) * 100), data: ref.data || hoje, obs: ref.obs || '', despesa_id: ref.despesa_id || '' });
+    const lig = vLigada(ref) ? S.dados.despesas.filter(function (x) { return x.id === ref.despesa_id; })[0] : null;
+    if (lig) Object.assign(F, { geral: true, parcelas: lig.parcelas, resp: lig.resp, forma: lig.forma });
+  }
+  return F;
+}
+function vAbrirForm(kind, ref) {
+  S.F = vNovoForm(kind, ref); desenharForm();
+  document.getElementById('ov').classList.add('on'); document.getElementById('sheet').classList.add('on');
+}
+function vFormHtml() {
+  const F = S.F;
+  let h = '<div class="grab"></div><div class="sheet-h"><h3>' + (F.kind === 'vv' ? (F.id ? 'Editar viagem' : 'Nova viagem') : (F.id ? 'Editar despesa' : 'Despesa da viagem')) + '</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div>';
+  if (F.kind === 'vv') {
+    const trecho = function (k, nome) {
+      return '<label class="lb">Voo de ' + nome + ' (opcional)</label><div class="two fld">' + cMeio('Sai de', k + '_de', F[k + '_de'], ' maxlength="20" placeholder="GRU" style="text-transform:uppercase"') + cMeio('Horário', k + '_sai', F[k + '_sai'], ' type="time"') + '</div>' +
+        '<div class="two fld">' + cMeio('Chega em', k + '_para', F[k + '_para'], ' maxlength="20" placeholder="VIX" style="text-transform:uppercase"') + cMeio('Horário', k + '_chega', F[k + '_chega'], ' type="time"') + '</div>';
+    };
+    h += cIn('Destino ou nome', 'nome', F.nome, ' maxlength="60" placeholder="Ex.: Vitória ES"') +
+      cDois(cMeio('Ida', 'ida', F.ida, ' type="date"'), cMeio('Volta', 'volta', F.volta, ' type="date"')) +
+      trecho('ida', 'ida') + trecho('volta', 'volta') + cTexto('Observação', 'obs', F.obs, 500) +
+      '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : F.id ? 'Salvar viagem' : 'Criar viagem') + '</button>' +
+      (F.id ? '<button class="btn del" data-act="excluir">Excluir viagem e as despesas dela</button>' : '');
+  } else {
+    const v = vAchar(F.viagem_id) || {};
+    h += '<div class="valor d"><small>Valor</small><input id="fValor" data-f="valor" inputmode="numeric" autocomplete="off" value="' + esc(brl(F.cents / 100)) + '"></div>' +
+      '<div class="fld"><label>Despesa</label>' + chipsHtml(V_TIPOS.map(function (t) { return [t, (V_ICON[t] ? V_ICON[t] + ' ' : '') + t]; }), F.desc, 'vTipo') + '</div>' +
+      cIn('Ou escreva', 'desc', V_TIPOS.indexOf(F.desc) >= 0 ? '' : F.desc, ' maxlength="80" placeholder="Ex.: Aluguel de carro"') +
+      cMeio('Data do pagamento', 'data', F.data, ' type="date"') +
+      '<div class="fld" style="margin-top:14px"><label>Onde lançar</label><div class="seg" style="grid-template-columns:1fr 1fr;margin:0">' +
+      '<button data-act="vGeral" data-v="0"' + (!F.geral ? ' class="on"' : '') + '>Só na viagem</button><button data-act="vGeral" data-v="1"' + (F.geral ? ' class="on"' : '') + '>Viagem e despesas gerais</button></div>' +
+      '<div class="sub" style="margin:8px 2px 0">' + (F.geral ? 'A viagem mostra o valor total. Nas despesas gerais entra em ' + esc(vCatDespesa().filter(Boolean).join(' › ')) + ', dividido pelos meses.' : 'Fica só na viagem e não entra nas despesas do mês.') + '</div></div>' +
+      (F.geral ? '<div class="fld"><label>Parcelas</label><div class="step"><button data-act="vParc" data-d="-1">−</button><b>' + F.parcelas + '</b><button data-act="vParc" data-d="1">+</button><small>' +
+        (F.parcelas > 1 && F.cents ? F.parcelas + 'x de ' + brl(F.cents / 100 / F.parcelas) : 'à vista') + '</small></div><div class="sub" style="margin:8px 2px 0">Nas despesas gerais: ' + esc(cMesesTexto(F.data || S.dados.hoje, F.parcelas)) + '.</div></div>' +
+        '<div class="fld"><label>Quem</label>' + chipsHtml(S.dados.config.responsaveis, F.resp, 'vResp') + '</div>' +
+        '<div class="fld"><label>Forma de pagamento</label>' + chipsHtml(S.dados.config.formas, F.forma, 'vForma') + '</div>' : '') +
+      cTexto('Observação', 'obs', F.obs, 300) +
+      '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : F.id ? 'Salvar alterações' : 'Adicionar à viagem') + '</button>' +
+      (F.id ? '<button class="btn del" data-act="excluir">' + (F.geral && vLigada(F) ? 'Excluir despesa e a ligada' : 'Excluir despesa') + '</button>' : '') +
+      (v.nome ? '<div class="nota">Viagem: ' + esc(v.nome) + '</div>' : '');
+  }
+  document.getElementById('sheet').innerHTML = h;
+}
+function vPayload() {
+  const F = S.F;
+  if (F.kind === 'vv') {
+    const o = {}; ['id', 'nome', 'ida', 'volta', 'ida_de', 'ida_sai', 'ida_para', 'ida_chega', 'volta_de', 'volta_sai', 'volta_para', 'volta_chega', 'obs'].forEach(function (k) { o[k] = String(F[k] || '').trim(); });
+    ['ida_de', 'ida_para', 'volta_de', 'volta_para'].forEach(function (k) { o[k] = o[k].toUpperCase(); });
+    return o;
+  }
+  const v = vAchar(F.viagem_id) || {}, cat = vCatDespesa();
+  return { id: F.id, viagem_id: F.viagem_id, desc: String(F.desc || '').trim(), valor: F.cents / 100, data: F.data, obs: String(F.obs || '').trim(), geral: !!F.geral,
+    parcelas: F.parcelas, despesa: F.geral ? { desc: 'Viagem ' + (v.nome || '') + ': ' + String(F.desc || '').trim(), cat: cat[0], sub: cat[1], resp: F.resp, forma: F.forma } : null };
+}
+function vValidar(p) {
+  if (S.F.kind === 'vv') { if (!p.nome) return 'Dê um nome à viagem.'; if (p.ida && p.volta && p.volta < p.ida) return 'A volta é antes da ida.'; return ''; }
+  if (!(p.valor > 0)) return 'Digite o valor.'; if (!p.desc) return 'Escolha ou escreva a despesa.'; if (!p.data) return 'Escolha a data.'; return '';
+}
+
+const _desenharFormViagem = desenharForm;
+desenharForm = function () { if (S.F && (S.F.kind === 'vv' || S.F.kind === 'vd')) return vFormHtml(); _desenharFormViagem(); };
+const _salvarViagem = ACT.salvar, _excluirViagem = ACT.excluir, _novoViagem = ACT.novo;
+Object.assign(ACT, {
+  salvar: function () {
+    if (S.F && (S.F.kind === 'vv' || S.F.kind === 'vd')) {
+      if (S.salvando) return;
+      const p = vPayload(), e = vValidar(p); if (e) return toast(e, true);
+      const novaViagem = S.F.kind === 'vv' && !S.F.id;
+      return executar(S.F.kind === 'vv' ? 'viagemSalvar' : 'viagemSalvarDespesa', [p], S.F.kind === 'vv' ? 'Viagem salva' : 'Despesa salva').then(function () {
+        if (novaViagem) { const l = vDados().viagens; const n = l.filter(function (x) { return x.nome === p.nome; }).pop(); if (n) { S.vsel = n.id; render(); } }
+      });
+    }
+    return _salvarViagem.apply(null, arguments);
+  },
+  excluir: function (el) {
+    if (S.F && (S.F.kind === 'vv' || S.F.kind === 'vd')) {
+      if (S.salvando) return;
+      if (!el.classList.contains('armed')) { const t = el.textContent; el.classList.add('armed'); el.textContent = 'Toque de novo para confirmar'; setTimeout(function () { if (document.body.contains(el)) { el.classList.remove('armed'); el.textContent = t; } }, 3500); return; }
+      if (S.F.kind === 'vv') { const id = S.F.id; return executar('viagemExcluir', [id], 'Viagem excluída').then(function () { if (S.vsel === id) { S.vsel = null; render(); } }); }
+      return executar('viagemExcluirDespesa', [S.F.id], 'Despesa excluída');
+    }
+    return _excluirViagem.apply(null, arguments);
+  },
+  novo: function () {
+    if (S.dados && S.view === 'viagens') return S.vsel ? vAbrirForm('vd') : vAbrirForm('vv');
+    return _novoViagem.apply(null, arguments);
+  },
+  vNova: function () { vAbrirForm('vv'); },
+  vAbrir: function (el) { S.vsel = el.dataset.id; render(); window.scrollTo(0, 0); },
+  vVoltar: function () { S.vsel = null; render(); window.scrollTo(0, 0); },
+  vEditar: function () { const v = vAchar(S.vsel); if (v) vAbrirForm('vv', v); },
+  vNovaDesp: function () { vAbrirForm('vd'); },
+  vAbrirDesp: function (el) { const x = vDados().despesas.filter(function (o) { return o.id === el.dataset.id; })[0]; if (x) vAbrirForm('vd', x); },
+  vTipo: function (el) { S.F.desc = el.dataset.v; desenharForm(); },
+  vGeral: function (el) { S.F.geral = el.dataset.v === '1'; desenharForm(); },
+  vParc: function (el) { S.F.parcelas = Math.min(120, Math.max(1, S.F.parcelas + (+el.dataset.d))); desenharForm(); },
+  vResp: function (el) { S.F.resp = el.dataset.v; desenharForm(); },
+  vForma: function (el) { S.F.forma = el.dataset.v; desenharForm(); }
+});
+/* =====================================================================
+ * Cachorros: banhos, vacinas, remédios, cuidados (veterinário, vermífugo,
+ * antipulgas) e gastos. Todo gasto lançado aqui entra nas despesas gerais.
+ * ===================================================================== */
+const K_TIPOS = ['Banho', 'Vacina', 'Vermífugo', 'Antipulgas', 'Veterinário', 'Ração', 'Petshop', 'Outros'];
+const K_ICON = { 'Banho': '🛁', 'Vacina': '💉', 'Vermífugo': '💊', 'Antipulgas': '🪲', 'Veterinário': '🩺', 'Ração': '🦴', 'Petshop': '🛍️', 'Outros': '🐾' };
+const K_PROX = { 'Vacina': 12, 'Vermífugo': 3, 'Antipulgas': 1, 'Veterinário': 12 }; // meses sugeridos para a próxima
+const K_SUBS = [['painel', 'Painel'], ['reg', 'Registros'], ['rem', 'Remédios'], ['caes', 'Cachorros']];
+function kDados() { return (S.dados && S.dados.caes) || { caes: [], registros: [], remedios: [] }; }
+// S.kcao: id de um cachorro ou 'todos' (padrão). kCao() devolve null quando estão todos juntos.
+function kCao() { const l = kDados().caes; if (l.length === 1) return l[0]; return l.filter(function (c) { return c.id === S.kcao; })[0] || null; }
+function kDoCao(lista, c) { return (lista || []).filter(function (x) { return !c || x.cao_id === c.id; }); }
+function kNomeCao(id) { const c = kDados().caes.filter(function (x) { return x.id === id; })[0]; return c ? c.nome : ''; }
+const K_CORES = ['#b7791f', '#c2577e', '#2c8fa8', '#6f8f2a', '#7a4fa0'];
+function kAvatar(c, i, tam) {
+  tam = tam || 56;
+  // tam: número em px, ou medida CSS (no seletor do topo, que cresce com a tela)
+  const st = typeof tam === 'number' ? 'width:' + tam + 'px;height:' + tam + 'px;font-size:' + Math.round(tam * 0.42) + 'px' : 'width:' + tam + ';height:' + tam + ';font-size:2.4rem';
+  const ft = fotoDe(c ? c.foto : kDados().fotoTodos); // chave da foto guardada (ou data:image na prévia)
+  if (ft) return '<span class="kav" style="' + st + '"><img src="' + ft + '" alt="' + esc(c ? c.nome : 'Todos') + '"></span>';
+  if (!c) return '<span class="kav" style="' + st + ';background:var(--card2);color:var(--text)">🐾</span>';
+  return '<span class="kav" style="' + st + ';background:' + K_CORES[i % K_CORES.length] + '">' + esc((c.nome || '?').charAt(0).toUpperCase()) + '</span>';
+}
+function kDiasAte(iso) { return Math.round((cParse(iso) - cParse(S.dados.hoje)) / 864e5); }
+function kStatus(iso) {
+  if (!iso) return cTag('mut', 'Sem data');
+  const d = kDiasAte(iso);
+  if (d < 0) return cTag('late', 'Atrasado ' + cDias(d));
+  if (d === 0) return cTag('soon', 'Hoje');
+  if (d <= 7) return cTag('soon', 'Em ' + cDias(d));
+  return cTag('ok', dataBR(iso));
+}
+function kUltimo(c, tipo, nome) {
+  return kDoCao(kDados().registros, c).filter(function (r) { return r.tipo === tipo && (!nome || (r.descricao || '').toLowerCase() === nome.toLowerCase()); })
+    .sort(function (a, b) { return (b.data || '').localeCompare(a.data || ''); })[0] || null;
+}
+function kProxBanho(c) {
+  const u = kUltimo(c, 'Banho'); if (!u) return '';
+  const d = cParse(u.data); d.setDate(d.getDate() + (+c.banho_dias || 15));
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+function kCatDespesa() {
+  const cats = S.dados.config.categorias;
+  for (const cat in cats) { if (cats[cat].indexOf('Dogs') >= 0) return [cat, 'Dogs']; if (cats[cat].indexOf('Pets') >= 0) return [cat, 'Pets']; }
+  return cats['Outros'] ? ['Outros', cats['Outros'][0] || ''] : [Object.keys(cats)[0], ''];
+}
+function kRemAtivo(r) { const h = S.dados.hoje; return (!r.inicio || r.inicio <= h) && (!r.fim || r.fim >= h); }
+
+function telaCaes() {
+  const D = kDados(), c = kCao();
+  S.ksub = S.ksub || 'painel';
+  let h = '';
+  if (D.caes.length > 1) {
+    const ordem = [null].concat(D.caes); // Todos grande em cima, os cachorros lado a lado embaixo
+    h += '<div class="kavs">' + ordem.map(function (x) {
+      const on = x ? (c && x.id === c.id) : !c;
+      return '<button class="kavb' + (x ? '' : ' todos') + (on ? ' on' : '') + '" data-act="kCaoSel" data-v="' + (x ? esc(x.id) : 'todos') + '">' + kAvatar(x, x ? D.caes.indexOf(x) : 0, x ? 'min(40vw,200px)' : 'min(64vw,280px)') + '<small>' + (x ? esc(x.nome) : 'Todos') + '</small></button>';
+    }).join('') + '</div>';
+  }
+  h += '<div class="chips sm scroll" style="margin:0 0 10px">' + K_SUBS.map(function (s) { return '<button class="chip' + (S.ksub === s[0] ? ' on' : '') + '" data-act="kSub" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>';
+  if (!D.caes.length && S.ksub !== 'caes') return h + '<section class="card"><div class="vazio"><span class="big">🐶</span>Cadastre o primeiro cachorro.<br><br><button class="btn pri" data-act="kNovo" data-k="kc">+ Cachorro</button></div></section>';
+  if (S.ksub === 'painel') return h + (c ? kPainel(c) : kPainelTodos());
+  if (S.ksub === 'reg') return h + kRegistros(c);
+  if (S.ksub === 'rem') return h + kRemedios(c);
+  return h + kCaes();
+}
+function kPainel(c) {
+  const pb = kProxBanho(c), ub = kUltimo(c, 'Banho');
+  const regs = kDoCao(kDados().registros, c), ym = S.dados.hoje.slice(0, 7);
+  const gastoMes = regs.filter(function (r) { return (r.data || '').slice(0, 7) === ym; }).reduce(function (s, r) { return s + (r.valor || 0); }, 0);
+  // última vacina de cada nome e próximos cuidados
+  const vac = {}; regs.filter(function (r) { return r.tipo === 'Vacina'; }).forEach(function (r) { const k = (r.descricao || 'Vacina').toLowerCase(); if (!vac[k] || r.data > vac[k].data) vac[k] = r; });
+  const cuid = {}; regs.filter(function (r) { return ['Vermífugo', 'Antipulgas', 'Veterinário'].indexOf(r.tipo) >= 0 && r.proxima; }).forEach(function (r) { if (!cuid[r.tipo] || r.data > cuid[r.tipo].data) cuid[r.tipo] = r; });
+  const rems = kDoCao(kDados().remedios, c).filter(kRemAtivo);
+  let h = '<section class="hero"><div class="lbl">🐶 ' + esc(c.nome) + '</div><div class="val">' + brl(gastoMes) + '</div><div class="row">' +
+    '<div class="pill"><span class="ic">🛁</span><div><small>Próximo banho</small><b>' + (pb ? dataBR(pb).slice(0, 5) : 'Sem registro') + '</b></div></div>' +
+    '<div class="pill"><span class="ic">💊</span><div><small>Remédios hoje</small><b>' + rems.length + '</b></div></div></div>' +
+    '<div class="meter-lbl">Gastos de ' + esc(c.nome) + ' em ' + esc(MESES[+ym.slice(5, 7) - 1]) + ', já somados nas despesas gerais</div></section>';
+  h += '<section class="card"><h2>Banho <button class="link" data-act="kNovoTipo" data-v="Banho">+ Banho</button></h2>' +
+    '<div class="item">' + bolha('🛁', PALETA[4] || '#2c8fa8') + '<span class="tx"><b>' + (pb ? 'Próximo em ' + dataBR(pb) : 'Nenhum banho registrado') + '</b><small>' +
+    esc(ub ? 'Último: ' + dataBR(ub.data) + (ub.descricao ? ' · ' + ub.descricao : '') + ' · a cada ' + (c.banho_dias || 15) + ' dias' : 'Registre o último banho para o app calcular o próximo') + '</small></span><span class="vl">' + (pb ? kStatus(pb) : '') + '</span></div></section>';
+  const vs = Object.keys(vac).map(function (k) { return vac[k]; }).sort(function (a, b) { return (a.proxima || '9').localeCompare(b.proxima || '9'); });
+  h += '<section class="card"><h2>Vacinas <button class="link" data-act="kNovoTipo" data-v="Vacina">+ Vacina</button></h2>' +
+    (vs.length ? vs.map(function (r) { return '<button class="item" data-act="kAbrir" data-k="kr" data-id="' + esc(r.id) + '">' + bolha('💉', PALETA[2] || '#1f8a6a') + '<span class="tx"><b>' + esc(r.descricao || 'Vacina') + '</b><small>Tomou em ' + esc(dataBR(r.data)) + '</small></span><span class="vl">' + kStatus(r.proxima) + '</span></button>'; }).join('')
+      : '<div class="vazio">Nenhuma vacina registrada.</div>') + '</section>';
+  h += '<section class="card"><h2>Remédios de hoje <button class="link" data-act="kSub" data-v="rem">Ver todos</button></h2>' +
+    (rems.length ? rems.map(kLinhaRem).join('') : '<div class="vazio">Nenhum remédio em uso.</div>') + '</section>';
+  const cs = Object.keys(cuid).map(function (k) { return cuid[k]; });
+  h += '<section class="card"><h2>Cuidados <small>vermífugo, antipulgas, veterinário</small></h2>' +
+    (cs.length ? cs.map(function (r) { return '<button class="item" data-act="kAbrir" data-k="kr" data-id="' + esc(r.id) + '">' + bolha(K_ICON[r.tipo], PALETA[5] || '#7a4fa0') + '<span class="tx"><b>' + esc(r.tipo) + '</b><small>Último em ' + esc(dataBR(r.data)) + (r.descricao ? ' · ' + esc(r.descricao) : '') + '</small></span><span class="vl">' + kStatus(r.proxima) + '</span></button>'; }).join('')
+      : '<div class="vazio">Registre vermífugo, antipulgas ou consulta com a data da próxima.</div>') + '</section>';
+  return h;
+}
+function kPainelTodos() {
+  const D = kDados(), ym = S.dados.hoje.slice(0, 7);
+  const gasto = function (c) { return D.registros.filter(function (r) { return (!c || r.cao_id === c.id) && (r.data || '').slice(0, 7) === ym; }).reduce(function (s, r) { return s + (r.valor || 0); }, 0); };
+  let h = '<section class="hero"><div class="lbl">Gastos com os cachorros em ' + esc(MESES[+ym.slice(5, 7) - 1]) + '</div><div class="val">' + brl(gasto(null)) + '</div><div class="row">' +
+    D.caes.slice(0, 2).map(function (c) { return '<div class="pill"><span class="ic">🐶</span><div><small>' + esc(c.nome) + '</small><b>' + brl(gasto(c)) + '</b></div></div>'; }).join('') + '</div>' +
+    '<div class="meter-lbl">Já somados nas despesas gerais</div></section>';
+  D.caes.forEach(function (c, i) {
+    const pb = kProxBanho(c), regs = kDoCao(D.registros, c);
+    // só o registro mais recente de cada tipo e nome conta para a próxima data
+    const vistos = {}, alertas = [];
+    regs.slice().sort(function (a, b) { return (b.data || '').localeCompare(a.data || ''); }).forEach(function (r) { const k = r.tipo + '|' + (r.descricao || '').toLowerCase(); if (vistos[k]) return; vistos[k] = 1; if (r.proxima && r.tipo !== 'Banho') alertas.push(r); });
+    alertas.sort(function (a, b) { return a.proxima.localeCompare(b.proxima); });
+    const rems = kDoCao(D.remedios, c).filter(kRemAtivo);
+    h += '<section class="card"><h2 style="justify-content:flex-start;gap:10px"><button class="kavb sm" data-act="kCaoSel" data-v="' + esc(c.id) + '">' + kAvatar(c, i, 52) + '</button>' + esc(c.nome) + '<button class="link" style="margin-left:auto" data-act="kCaoSel" data-v="' + esc(c.id) + '">Abrir</button></h2>' +
+      '<div class="item">' + bolha('🛁', PALETA[4] || '#2c8fa8') + '<span class="tx"><b>Banho</b><small>' + (pb ? 'Próximo em ' + esc(dataBR(pb)) : 'Sem registro') + '</small></span><span class="vl">' + (pb ? kStatus(pb) : '') + '</span></div>' +
+      alertas.slice(0, 2).map(function (r) { return '<div class="item">' + bolha(K_ICON[r.tipo], PALETA[2] || '#1f8a6a') + '<span class="tx"><b>' + esc(r.tipo + (r.descricao ? ': ' + r.descricao : '')) + '</b><small>Próxima em ' + esc(dataBR(r.proxima)) + '</small></span><span class="vl">' + kStatus(r.proxima) + '</span></div>'; }).join('') +
+      (rems.length ? '<div class="item">' + bolha('💊', PALETA[1] || '#c8372d') + '<span class="tx"><b>' + rems.length + (rems.length > 1 ? ' remédios' : ' remédio') + ' em uso</b><small>' + esc(rems.map(function (r) { return r.nome + (r.horarios ? ' (' + r.horarios + ')' : ''); }).join(', ')) + '</small></span></div>' : '') +
+      '</section>';
+  });
+  return h;
+}
+function kLinhaReg(r) {
+  return '<button class="item" data-act="kAbrir" data-k="kr" data-id="' + esc(r.id) + '">' + bolha(K_ICON[r.tipo] || '🐾', PALETA[3] || '#b7791f') +
+    '<span class="tx"><b>' + esc(r.tipo + (r.descricao ? ': ' + r.descricao : '')) + '</b><small>' + esc([dataBR(r.data), kDados().caes.length > 1 && !kCao() ? kNomeCao(r.cao_id) : '', r.proxima ? 'próxima ' + dataBR(r.proxima) : ''].filter(Boolean).join(' · ')) + '</small></span>' +
+    '<span class="vl">' + (r.valor ? '-' + brl(r.valor) : '') + '</span></button>';
+}
+function kRegistros(c) {
+  const f = S.kfiltro || 'Todos', l = kDoCao(kDados().registros, c).filter(function (r) { return f === 'Todos' || r.tipo === f; }).sort(function (a, b) { return (b.data || '').localeCompare(a.data || ''); });
+  return '<div class="chips sm scroll" style="margin:0 0 6px">' + ['Todos'].concat(K_TIPOS).map(function (t) { return '<button class="chip' + (f === t ? ' on' : '') + '" data-act="kFiltro" data-v="' + t + '">' + t + '</button>'; }).join('') + '</div>' +
+    '<section class="card"><h2>Registros' + (c ? ' de ' + esc(c.nome) : ' de todos') + ' <button class="link" data-act="kNovo" data-k="kr">+ Registro</button></h2>' + (l.length ? l.map(kLinhaReg).join('') : '<div class="vazio">Nada registrado.</div>') + '</section>' +
+    '<div class="nota">Todo valor lançado aqui entra nas despesas gerais em ' + esc(kCatDespesa().filter(Boolean).join(' › ')) + '.</div>';
+}
+function kLinhaRem(r) {
+  return '<button class="item" data-act="kAbrir" data-k="km" data-id="' + esc(r.id) + '">' + bolha('💊', PALETA[1] || '#c8372d') +
+    '<span class="tx"><b>' + esc(r.nome + (r.dose ? ' · ' + r.dose : '')) + '</b><small>' + esc([kDados().caes.length > 1 && !kCao() ? kNomeCao(r.cao_id) : '', r.horarios ? 'Horários: ' + r.horarios : '', r.fim ? 'até ' + dataBR(r.fim) : 'uso contínuo'].filter(Boolean).join(' · ')) + '</small></span>' +
+    '<span class="vl">' + (kRemAtivo(r) ? cTag('ok', 'Em uso') : cTag('mut', 'Encerrado')) + '</span></button>';
+}
+function kRemedios(c) {
+  const l = kDoCao(kDados().remedios, c).sort(function (a, b) { return (kRemAtivo(b) - kRemAtivo(a)) || (b.inicio || '').localeCompare(a.inicio || ''); });
+  return '<section class="card"><h2>Remédios' + (c ? ' de ' + esc(c.nome) : ' de todos') + ' <button class="link" data-act="kNovo" data-k="km">+ Remédio</button></h2>' + (l.length ? l.map(kLinhaRem).join('') : '<div class="vazio">Nenhum remédio cadastrado.</div>') + '</section>' +
+    '<div class="nota">A compra do remédio é lançada em Registros (tipo Outros ou Veterinário), para somar nas despesas.</div>';
+}
+function kCaes() {
+  const l = kDados().caes;
+  return '<section class="card"><h2>Cachorros <button class="link" data-act="kNovo" data-k="kc">+ Cachorro</button></h2>' +
+    (l.length ? l.map(function (c, i) { return '<button class="item" data-act="kAbrir" data-k="kc" data-id="' + esc(c.id) + '">' + kAvatar(c, i, 56) + '<span class="tx"><b>' + esc(c.nome) + (c.exemplo ? ' <i class="ptag">exemplo</i>' : '') + '</b><small>' + esc([c.raca, c.nasc ? 'nasceu em ' + dataBR(c.nasc) : '', 'banho a cada ' + (c.banho_dias || 15) + ' dias'].filter(Boolean).join(' · ')) + '</small></span><span class="vl link">Editar</span></button>'; }).join('') : '<div class="vazio">Nenhum cachorro cadastrado.</div>') + '</section>' +
+    '<div class="nota">As fotos ficam guardadas no Apps Script, na sua conta Google, e não vão para o GitHub.</div>';
+}
+
+/* Formulários */
+function kAchar(k, id) { const D = kDados(), l = k === 'kr' ? D.registros : k === 'km' ? D.remedios : D.caes; return l.filter(function (x) { return x.id === id; })[0]; }
+function kNovoForm(kind, ref, tipo) {
+  const c = kCao() || kDados().caes[0], hoje = S.dados.hoje;
+  if (kind === 'kc') return Object.assign({ kind: 'kc', id: '', nome: '', raca: '', nasc: '', peso: '', banho_dias: '15', obs: '' }, ref ? { id: ref.id, nome: ref.nome, raca: ref.raca || '', nasc: ref.nasc || '', peso: ref.peso || '', banho_dias: String(ref.banho_dias || 15), obs: ref.obs || '' } : {});
+  if (kind === 'km') return Object.assign({ kind: 'km', id: '', cao_id: c && c.id, nome: '', dose: '', horarios: '', inicio: hoje, fim: '', obs: '' }, ref ? JSON.parse(JSON.stringify(ref)) : {});
+  const F = { kind: 'kr', id: '', cao_id: c && c.id, tipo: tipo || 'Banho', descricao: '', data: hoje, cents: 0, proxima: '', obs: '', resp: maisUsado(S.dados.despesas, 'resp', S.dados.config.responsaveis[0] || ''), forma: maisUsado(S.dados.despesas, 'forma', S.dados.config.formas[0] || '') };
+  if (ref) {
+    Object.assign(F, { id: ref.id, cao_id: ref.cao_id, tipo: ref.tipo, descricao: ref.descricao || '', data: ref.data, cents: Math.round((ref.valor || 0) * 100), proxima: ref.proxima || '', obs: ref.obs || '' });
+    const lig = ref.despesa_id && S.dados.despesas.filter(function (d) { return d.id === ref.despesa_id; })[0];
+    if (lig) Object.assign(F, { resp: lig.resp, forma: lig.forma });
+  } else if (K_PROX[F.tipo]) F.proxima = kSugProx(F.data, F.tipo);
+  return F;
+}
+function kSugProx(data, tipo) { const d = cAddM(cParse(data), K_PROX[tipo]); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function kAbrirForm(kind, ref, tipo) { S.F = kNovoForm(kind, ref, tipo); desenharForm(); document.getElementById('ov').classList.add('on'); document.getElementById('sheet').classList.add('on'); }
+function kFormHtml() {
+  const F = S.F, D = kDados();
+  const tit = { kr: F.id ? 'Editar registro' : 'Novo registro', km: F.id ? 'Editar remédio' : 'Novo remédio', kc: F.id ? 'Dados do cachorro' : 'Novo cachorro' }[F.kind];
+  let h = '<div class="grab"></div><div class="sheet-h"><h3>' + tit + '</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div>';
+  const qual = D.caes.length > 1 && F.kind !== 'kc' ? '<div class="fld"><label>Cachorro</label>' + chipsHtml(D.caes.map(function (c) { return [c.id, c.nome]; }), F.cao_id, 'kCaoF') + '</div>' : '';
+  const botoes = function (exc) { return '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : F.id ? 'Salvar alterações' : 'Adicionar') + '</button>' + (F.id ? '<button class="btn del" data-act="excluir">' + exc + '</button>' : ''); };
+  if (F.kind === 'kr') {
+    const ph = { Banho: 'Pet shop ou "em casa"', Vacina: 'Nome da vacina (ex.: V10, antirrábica)', 'Vermífugo': 'Produto', Antipulgas: 'Produto', 'Veterinário': 'Clínica ou motivo', 'Ração': 'Marca e peso', Petshop: 'O que comprou', Outros: 'Descrição' }[F.tipo];
+    h += qual + '<div class="fld"><label>Tipo</label>' + chipsHtml(K_TIPOS.map(function (t) { return [t, K_ICON[t] + ' ' + t]; }), F.tipo, 'kTipo') + '</div>' +
+      cIn(F.tipo === 'Vacina' ? 'Vacina' : 'Descrição', 'descricao', F.descricao, ' maxlength="120" placeholder="' + esc(ph) + '"') +
+      cDois(cMeio('Data', 'data', F.data, ' type="date"'), cMeio(F.tipo === 'Banho' ? 'Próximo (automático)' : 'Próxima vez', 'proxima', F.tipo === 'Banho' ? '' : F.proxima, F.tipo === 'Banho' ? ' disabled placeholder="pelo intervalo do cachorro"' : ' type="date"')) +
+      '<div class="valor d"><small>Valor (opcional; se tiver, entra nas despesas gerais)</small><input id="fValor" data-f="valor" inputmode="numeric" autocomplete="off" value="' + esc(brl(F.cents / 100)) + '"></div>' +
+      (F.cents ? '<div class="fld"><label>Quem</label>' + chipsHtml(S.dados.config.responsaveis, F.resp, 'kResp') + '</div><div class="fld"><label>Forma de pagamento</label>' + chipsHtml(S.dados.config.formas, F.forma, 'kForma') + '</div>' +
+        '<div class="sub" style="margin:-4px 2px 14px">Entra nas despesas gerais em ' + esc(kCatDespesa().filter(Boolean).join(' › ')) + '.</div>' : '') +
+      cTexto('Observação', 'obs', F.obs, 300) + botoes('Excluir registro');
+  } else if (F.kind === 'km') {
+    h += qual + cIn('Remédio', 'nome', F.nome, ' maxlength="80" placeholder="Nome do remédio"') + cIn('Dose', 'dose', F.dose, ' maxlength="60" placeholder="Ex.: 1 comprimido"') +
+      cIn('Horários', 'horarios', F.horarios, ' maxlength="80" placeholder="Ex.: 8h e 20h"') + cDois(cMeio('Começa', 'inicio', F.inicio, ' type="date"'), cMeio('Até (vazio = contínuo)', 'fim', F.fim, ' type="date"')) +
+      cTexto('Observação', 'obs', F.obs, 300) + botoes('Excluir remédio');
+  } else {
+    h += cIn('Nome', 'nome', F.nome, ' maxlength="40"') + cIn('Raça', 'raca', F.raca, ' maxlength="40" placeholder="Opcional"') +
+      cDois(cMeio('Nascimento', 'nasc', F.nasc, ' type="date"'), cMeio('Peso (kg)', 'peso', F.peso, ' inputmode="decimal" placeholder="Opcional"')) +
+      cIn('Banho a cada (dias)', 'banho_dias', F.banho_dias, ' type="number" min="1" max="120" inputmode="numeric"') + cTexto('Observação', 'obs', F.obs, 300) + botoes('Excluir cachorro e os registros dele');
+  }
+  document.getElementById('sheet').innerHTML = h;
+}
+function kPayload() {
+  const F = S.F, t = function (v) { return String(v == null ? '' : v).trim(); };
+  if (F.kind === 'kc') return { id: F.id, nome: t(F.nome), raca: t(F.raca), nasc: F.nasc, peso: t(F.peso), banho_dias: parseInt(F.banho_dias, 10) || 15, obs: t(F.obs) };
+  if (F.kind === 'km') return { id: F.id, cao_id: F.cao_id, nome: t(F.nome), dose: t(F.dose), horarios: t(F.horarios), inicio: F.inicio, fim: F.fim, obs: t(F.obs) };
+  const c = kDados().caes.filter(function (x) { return x.id === F.cao_id; })[0] || {}, cat = kCatDespesa(), valor = F.cents / 100;
+  return { id: F.id, cao_id: F.cao_id, tipo: F.tipo, descricao: t(F.descricao), data: F.data, valor: valor, proxima: F.tipo === 'Banho' ? '' : F.proxima, obs: t(F.obs),
+    despesa: valor > 0 ? { desc: (c.nome ? c.nome + ': ' : '') + F.tipo + (t(F.descricao) ? ' ' + t(F.descricao) : ''), cat: cat[0], sub: cat[1], resp: F.resp, forma: F.forma } : null };
+}
+function kValidar(p) {
+  if (S.F.kind === 'kc') return p.nome ? '' : 'Digite o nome.';
+  if (!p.cao_id) return 'Cadastre o cachorro primeiro.';
+  if (S.F.kind === 'km') return p.nome ? '' : 'Digite o nome do remédio.';
+  if (!p.data) return 'Escolha a data.';
+  if (p.tipo === 'Vacina' && !p.descricao) return 'Escreva qual vacina.';
+  return '';
+}
+const K_FN = { kr: ['caoSalvarRegistro', 'caoExcluirRegistro', 'Registro salvo'], km: ['caoSalvarRemedio', 'caoExcluirRemedio', 'Remédio salvo'], kc: ['caoSalvar', 'caoExcluir', 'Cachorro salvo'] };
+const _desenharFormCao = desenharForm;
+desenharForm = function () { if (S.F && K_FN[S.F.kind]) return kFormHtml(); _desenharFormCao(); };
+const _salvarCao = ACT.salvar, _excluirCao = ACT.excluir, _novoCao = ACT.novo;
+Object.assign(ACT, {
+  salvar: function () {
+    if (S.F && K_FN[S.F.kind]) { if (S.salvando) return; const p = kPayload(), e = kValidar(p); if (e) return toast(e, true); return executar(K_FN[S.F.kind][0], [p], K_FN[S.F.kind][2]); }
+    return _salvarCao.apply(null, arguments);
+  },
+  excluir: function (el) {
+    if (S.F && K_FN[S.F.kind]) {
+      if (S.salvando) return;
+      if (!el.classList.contains('armed')) { const t = el.textContent; el.classList.add('armed'); el.textContent = 'Toque de novo para confirmar'; setTimeout(function () { if (document.body.contains(el)) { el.classList.remove('armed'); el.textContent = t; } }, 3500); return; }
+      return executar(K_FN[S.F.kind][1], [S.F.id], 'Excluído');
+    }
+    return _excluirCao.apply(null, arguments);
+  },
+  novo: function () { if (S.dados && S.view === 'cachorros') return kAbrirForm(S.ksub === 'rem' ? 'km' : S.ksub === 'caes' ? 'kc' : 'kr'); return _novoCao.apply(null, arguments); },
+  kSub: function (el) { S.ksub = el.dataset.v; render(); },
+  kCaoSel: function (el) { S.kcao = el.dataset.v; render(); },
+  kFiltro: function (el) { S.kfiltro = el.dataset.v; render(); },
+  kNovo: function (el) { kAbrirForm(el.dataset.k); },
+  kNovoTipo: function (el) { kAbrirForm('kr', null, el.dataset.v); },
+  kAbrir: function (el) { const r = kAchar(el.dataset.k, el.dataset.id); if (r) kAbrirForm(el.dataset.k, r); },
+  kTipo: function (el) { S.F.tipo = el.dataset.v; S.F.proxima = K_PROX[S.F.tipo] ? kSugProx(S.F.data, S.F.tipo) : ''; desenharForm(); },
+  kCaoF: function (el) { S.F.cao_id = el.dataset.v; desenharForm(); },
+  kResp: function (el) { S.F.resp = el.dataset.v; desenharForm(); },
+  kForma: function (el) { S.F.forma = el.dataset.v; desenharForm(); }
+});
+
+/* =====================================================================
+ * Pendências automáticas: compras dos cartões, faturas fechadas e
+ * boletos no CPF chegam pelo MacroDroid (SMS e notificações) e pelo
+ * Gmail, e esperam aqui até você confirmar ou descartar.
+ * ===================================================================== */
+const P_TIPOS = [['todas', 'Todas'], ['compra', 'Compras'], ['fatura', 'Faturas'], ['boleto', 'Boletos'], ['conferir', 'Conferir']];
+const P_ROTULO = { compra: 'Compra', fatura: 'Fatura', boleto: 'Boleto', conferir: 'Conferir' };
+function pDados() { return (S.dados && S.dados.pend) || { itens: [], cartoes: [], modoFatura: 'conferencia', fontes: [] }; }
+function pAbertas() { return pDados().itens.filter(function (x) { return x.status === 'Aberta'; }); }
+function pAchar(id) { return pDados().itens.filter(function (x) { return x.id === id; })[0]; }
+function pCartao(it) {
+  const cs = pDados().cartoes.filter(function (c) { return c.banco === it.banco; });
+  return cs.filter(function (c) { return it.final && String(c.finais || '').split(/[\s,;]+/).indexOf(it.final) >= 0; })[0] || cs[0] || null;
+}
+function pCorBanco(b) { return b === 'Nubank' ? (PALETA[5] || '#7a4fa0') : b === 'Bradesco' ? COR.des : COR.neutro; }
+function pIcone(it) { return it.tipo === 'fatura' ? '🧾' : it.tipo === 'boleto' ? '📄' : it.tipo === 'conferir' ? '❔' : (ICON_SUB[it.sub] || '💳'); }
+function pHora(iso) { return iso ? dataBR(iso.slice(0, 10)).slice(0, 5) + (iso.length > 15 ? ' ' + iso.slice(11, 16) : '') : ''; }
+function pTitulo(it) {
+  if (it.tipo === 'fatura') return 'Fatura ' + (it.banco || '') + ' fechada';
+  if (it.tipo === 'boleto') return 'Boleto ' + (it.emissor || 'novo');
+  if (it.tipo === 'conferir') return 'Aviso do ' + (it.banco || 'banco') + ' para conferir';
+  return it.estab || 'Compra no cartão';
+}
+function pDetalhe(it) {
+  const p = [it.banco];
+  if (it.final) p.push('final ' + it.final);
+  if (it.tipo === 'fatura' || it.tipo === 'boleto') p.push(it.venc ? 'vence ' + dataBR(it.venc) : 'sem vencimento');
+  else p.push(pHora(it.recebido));
+  p.push((it.fontes || []).join(' + '));
+  return p.filter(Boolean).join(' · ');
+}
+// Mês em que a compra entra: com o dia de fechamento do cartão, compra depois do fechamento vai para o mês seguinte
+function pComp(data, cartao) {
+  const ym = data.slice(0, 7);
+  return (cartao && cartao.fecha && +data.slice(8, 10) > +cartao.fecha) ? ymAdd(ym, 1) : ym;
+}
+// Aprende pela loja: repete categoria, subcategoria, quem e forma da última despesa com o mesmo nome
+function pAprendido(nome) {
+  const n = String(nome || '').toLowerCase().trim();
+  if (!n) return null;
+  return S.dados.despesas.slice().reverse().filter(function (x) { return x.desc.toLowerCase().trim() === n; })[0] || null;
+}
+// Soma das compras do cartão (pela forma de pagamento) que entram no mês da fatura
+function pConferencia(it) {
+  const c = pCartao(it), ym = (it.fechamento || it.recebido || S.dados.hoje).slice(0, 7);
+  const linhas = [];
+  if (c && c.forma) S.dados.despesas.forEach(function (d) { if (d.forma !== c.forma) return; const p = parcelaNoMes(d, ym); if (p) linhas.push({ d: d, v: p.valor, n: p.n }); });
+  linhas.sort(function (a, b) { return b.d.data.localeCompare(a.d.data); });
+  const soma = linhas.reduce(function (s, l) { return s + l.v; }, 0);
+  return { cartao: c, ym: ym, linhas: linhas, soma: soma, dif: (it.valor || 0) - soma };
+}
+
+function pBanner() {
+  const ab = pAbertas();
+  if (!ab.length) return '';
+  const cont = {}; ab.forEach(function (x) { cont[x.tipo] = (cont[x.tipo] || 0) + 1; });
+  const partes = ['compra', 'fatura', 'boleto', 'conferir'].filter(function (t) { return cont[t]; }).map(function (t) {
+    const n = cont[t]; return n + ' ' + { compra: n > 1 ? 'compras' : 'compra', fatura: n > 1 ? 'faturas' : 'fatura', boleto: n > 1 ? 'boletos' : 'boleto', conferir: 'para conferir' }[t];
+  });
+  return '<button class="pend-ban" data-act="nav" data-v="pend"><span class="pb-ic">' + ab.length + '</span><span class="pb-tx"><b>' +
+    (ab.length > 1 ? ab.length + ' pendências de lançamento' : '1 pendência de lançamento') + '</b><small>' + esc(partes.join(' · ')) + '</small></span><span class="pb-ch">›</span></button>';
+}
+
+function pItem(it) {
+  const vl = it.valor ? brl(it.valor) : 'sem valor';
+  const extra = it.parcelas > 1 ? it.parcelas + 'x de ' + brl(it.valor / it.parcelas) : (it.tipo !== 'compra' ? P_ROTULO[it.tipo] : '');
+  return '<button class="item" data-act="pAbrir" data-id="' + esc(it.id) + '">' + bolha(pIcone(it), pCorBanco(it.banco)) +
+    '<span class="tx"><b>' + esc(pTitulo(it)) + (it.exemplo ? ' <i class="ptag">exemplo</i>' : '') + (it.repetidos ? ' <i class="ptag rep">aviso repetido juntado</i>' : '') + '</b><small>' + esc(pDetalhe(it)) + '</small></span>' +
+    '<span class="vl' + (it.valor ? '' : ' mut') + '">' + esc(vl) + (extra ? '<small>' + esc(extra) + '</small>' : '') + '</span></button>';
+}
+
+function telaPend() {
+  const P = pDados(), f = S.pfiltro || 'todas', ab = pAbertas();
+  const lista = ab.filter(function (x) { return f === 'todas' || x.tipo === f; }).sort(function (a, b) { return (b.recebido || '').localeCompare(a.recebido || ''); });
+  let h = '<button class="link pvolta" data-act="nav" data-v="inicio">‹ Início</button>';
+  h += '<div class="chips scroll" style="margin:4px 0 2px">' + P_TIPOS.map(function (t) {
+    const n = t[0] === 'todas' ? ab.length : ab.filter(function (x) { return x.tipo === t[0]; }).length;
+    return '<button class="chip' + (f === t[0] ? ' on' : '') + '" data-act="pFiltro" data-v="' + t[0] + '">' + t[1] + (n ? ' · ' + n : '') + '</button>';
+  }).join('') + '</div>';
+  h += '<section class="card"><h2>Para confirmar <small>toque para lançar</small></h2>' +
+    (lista.length ? lista.map(pItem).join('') : '<div class="vazio"><span class="big">✅</span>Nada pendente por aqui.</div>') + '</section>';
+  // Vencimentos de faturas e boletos já conferidos
+  const venc = P.itens.filter(function (x) { return x.status === 'Confirmada' && x.venc && x.venc >= S.dados.hoje && (x.tipo === 'fatura' || x.tipo === 'boleto'); })
+    .sort(function (a, b) { return a.venc.localeCompare(b.venc); });
+  if (venc.length) {
+    h += '<section class="card"><h2>Próximos vencimentos</h2>' + venc.map(function (x) {
+      const dias = Math.round((cParse(x.venc) - cParse(S.dados.hoje)) / 864e5);
+      return '<div class="item">' + bolha(pIcone(x), pCorBanco(x.banco)) + '<span class="tx"><b>' + esc(pTitulo(x).replace(' fechada', '')) + '</b><small>' + esc('vence ' + dataBR(x.venc)) + '</small></span>' +
+        '<span class="vl">' + (x.valor ? brl(x.valor) : '') + '<small>' + (dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : 'em ' + dias + ' dias') + '</small></span></div>';
+    }).join('') + '</section>';
+  }
+  h += '<div class="nota">Chegam pelo MacroDroid (SMS e notificações do Bradesco e do Nubank) e pelo Gmail (faturas e boletos do Nubank). O mesmo aviso que chega por SMS e pelo app vira uma pendência só.' +
+    (P.fontes && P.fontes.length ? '<br>Último recebimento: ' + esc(P.fontes.map(function (x) { return x.nome + ' ' + pHora(x.ultimo); }).join(' · ')) : '') + '</div>';
+  return h;
+}
+
+function pAjustes() {
+  const P = pDados();
+  return '<section class="card"><h2>Pendências automáticas <small>' + pAbertas().length + ' abertas</small></h2>' +
+    '<div class="fld"><label>Fatura do cartão, ao confirmar</label>' + chipsHtml([['conferencia', 'Conferir com as compras'], ['despesa', 'Lançar como despesa']], P.modoFatura, 'pModo') + '</div>' +
+    '<div class="sub" style="margin:-4px 2px 14px">' + (P.modoFatura === 'despesa'
+      ? 'A fatura inteira vira uma despesa, e as compras desse cartão deixam de virar pendência, para não contar duas vezes.'
+      : 'O app compara o total da fatura com as compras do cartão no mês e mostra a diferença. Nada é contado duas vezes.') + '</div>' +
+    '<label class="lb">Cartões</label>' + (P.cartoes.length ? P.cartoes.map(function (c) {
+      return '<button class="item" data-act="pCartao" data-id="' + esc(c.id) + '">' + bolha('💳', pCorBanco(c.banco)) +
+        '<span class="tx"><b>' + esc(c.nome) + '</b><small>' + esc(['final ' + (c.finais || '?'), 'forma ' + (c.forma || '—'), c.fecha ? 'fecha dia ' + c.fecha : 'sem dia de fechamento'].join(' · ')) + '</small></span><span class="vl link">Editar</span></button>';
+    }).join('') : '<div class="sub">Nenhum cartão ainda. Ele aparece sozinho na primeira compra recebida.</div>') +
+    '<div class="sub" style="margin:10px 2px 0">A forma de pagamento separa as compras de cada cartão na conferência da fatura.</div></section>';
+}
+
+/* Folhas: fatura e cartão */
+function pFormFatura() {
+  const F = S.F, it = pAchar(F.pend), c = pConferencia(it), ok = Math.abs(c.dif) < 0.01;
+  let h = '<div class="grab"></div><div class="sheet-h"><h3>' + esc(pTitulo(it)) + '</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div>' + pTextoRecebido(it);
+  h += '<div class="kpis" style="margin-bottom:14px"><div class="kpi"><small>Total da fatura</small><b>' + (it.valor ? brl(it.valor) : '—') + '</b></div>' +
+    '<div class="kpi"><small>Vencimento</small><b>' + (it.venc ? dataBR(it.venc) : '—') + '</b></div>' +
+    '<div class="kpi"><small>Compras lançadas (' + esc(ymCurto(c.ym)) + ')</small><b>' + brl(c.soma) + '</b></div>' +
+    '<div class="kpi"><small>Diferença</small><b class="' + (ok ? 'pos' : 'neg') + '">' + (ok ? 'Bate ✓' : sinal(c.dif)) + '</b></div></div>';
+  if (!c.cartao || !c.cartao.forma) h += '<div class="sub" style="margin:0 2px 14px">Escolha em Ajustes a forma de pagamento deste cartão para o app achar as compras dele.</div>';
+  else {
+    h += '<label class="lb">Compras com a forma ' + esc(c.cartao.forma) + ' em ' + esc(ymLabel(c.ym)) + '</label><div class="card" style="margin:0 0 14px;padding:4px 14px">' +
+      (c.linhas.length ? c.linhas.slice(0, 8).map(function (l) {
+        return '<div class="item"><span class="tx"><b>' + esc(l.d.desc) + '</b><small>' + esc(dataBR(l.d.data) + (l.d.parcelas > 1 ? ' · parcela ' + l.n + '/' + l.d.parcelas : '')) + '</small></span><span class="vl">' + brl(l.v) + '</span></div>';
+      }).join('') + (c.linhas.length > 8 ? '<div class="sub" style="margin:8px 0">e mais ' + (c.linhas.length - 8) + ' compras</div>' : '') : '<div class="vazio" style="padding:12px">Nenhuma compra deste cartão lançada no mês.</div>') + '</div>';
+  }
+  h += '<div class="fld"><label>Observação</label><textarea class="inp" data-f="obs" maxlength="300" placeholder="Opcional">' + esc(F.obs) + '</textarea></div>' +
+    '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : 'Confirmar conferência') + '</button>' +
+    (!ok && c.dif > 0 ? '<button class="btn sec" data-act="pDiferenca" style="margin-top:10px">Lançar a diferença como despesa</button>' : '') +
+    '<button class="btn del" data-act="pDescartar">Descartar pendência</button>';
+  document.getElementById('sheet').innerHTML = h;
+}
+function pFormCartao() {
+  const F = S.F, conf = S.dados.config;
+  let h = '<div class="grab"></div><div class="sheet-h"><h3>' + esc(F.nome || 'Cartão') + '</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div>' +
+    '<div class="fld"><label>Nome</label><input class="inp" data-f="nome" value="' + esc(F.nome) + '" maxlength="40"></div>' +
+    '<div class="two fld"><div><label class="lb">Finais do cartão</label><input class="inp" data-f="finais" value="' + esc(F.finais) + '" placeholder="4821, 9032" maxlength="40" inputmode="numeric"></div>' +
+    '<div><label class="lb">Fecha no dia</label><input class="inp" data-f="fecha" value="' + esc(F.fecha) + '" placeholder="Opcional" type="number" min="1" max="31" inputmode="numeric"></div></div>' +
+    '<div class="sub" style="margin:-6px 2px 14px">Só os 4 últimos números. Com o dia de fechamento, a compra feita depois dele entra no mês seguinte.</div>' +
+    '<div class="fld"><label>Forma de pagamento</label>' + chipsHtml(conf.formas, F.forma, 'forma', '<button class="chip add" data-act="nova" data-t="forma">+ Nova</button>') + novaOpcaoHtml('forma') + '</div>' +
+    '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : 'Salvar cartão') + '</button>';
+  document.getElementById('sheet').innerHTML = h;
+}
+function pTextoRecebido(it) {
+  return '<details class="precebido"><summary>' + esc((it.fontes || []).join(' + ') + ' · ' + pHora(it.recebido)) + (it.exemplo ? ' · texto de exemplo' : '') + '</summary>' +
+    (it.textos || [it.texto]).map(function (t) { return '<div>' + esc(t) + '</div>'; }).join('') + '</details>';
+}
+function pAbrirSheet() { document.getElementById('ov').classList.add('on'); document.getElementById('sheet').classList.add('on'); }
+
+// Abre o formulário de despesa já preenchido com o que veio no aviso
+function pAbrirDespesa(it, valorForcado, descForcada) {
+  abrirForm('d');
+  const F = S.F, c = pCartao(it), boleto = it.tipo === 'boleto' || (it.tipo === 'fatura' && valorForcado == null);
+  F.pend = it.id;
+  F.desc = descForcada || (it.tipo === 'fatura' ? 'Fatura ' + (c ? c.nome : it.banco) : it.tipo === 'boleto' ? (it.emissor || '') : (it.estab || ''));
+  F.cents = Math.round((valorForcado != null ? valorForcado : (it.valor || 0)) * 100);
+  F.data = (boleto && it.venc) ? it.venc : (it.data || S.dados.hoje);
+  F.comp = boleto ? F.data.slice(0, 7) : pComp(F.data, c); F.compManual = F.comp !== F.data.slice(0, 7);
+  F.parcelas = it.parcelas > 1 ? it.parcelas : 1;
+  if (it.tipo === 'boleto') F.forma = 'Boleto';
+  else if (it.tipo !== 'fatura' && c && c.forma) F.forma = c.forma;
+  const ant = pAprendido(F.desc);
+  if (ant) { F.cat = ant.cat; F.sub = ant.sub; F.resp = ant.resp; if (it.tipo === 'conferir') F.forma = ant.forma; F.aprendeu = true; }
+  else if (it.sugestao) { F.cat = it.sugestao[0]; F.sub = it.sugestao[1]; }
+  desenharForm();
+}
+
+const _desenharFormBase = desenharForm;
+desenharForm = function () {
+  if (S.F && S.F.kind === 'pf') return pFormFatura();
+  if (S.F && S.F.kind === 'pc') return pFormCartao();
+  _desenharFormBase();
+  if (!S.F || !S.F.pend) return;
+  const it = pAchar(S.F.pend), sh = document.getElementById('sheet');
+  if (!it) return;
+  let topo = pTextoRecebido(it);
+  if (it.tipo === 'boleto' && (!it.valor || !it.venc)) topo += '<div class="pavisa">O aviso não trouxe ' + (!it.valor && !it.venc ? 'o valor nem o vencimento' : !it.valor ? 'o valor' : 'o vencimento') + '. Preencha abaixo; a data é o vencimento.</div>';
+  if (it.repetidos) topo += '<div class="paprende">O banco mandou este aviso ' + (it.repetidos + 1) + ' vezes e eu juntei numa pendência só. <button class="link" data-act="pSeparar">Eram compras diferentes? Separar</button></div>';
+  if (S.F.aprendeu) topo += '<div class="paprende">Categoria e quem preenchidos como na última vez em “' + esc(S.F.desc) + '”.</div>';
+  const titulo = S.F.diferenca ? 'Lançar diferença' : it.tipo === 'boleto' ? 'Confirmar boleto' : it.tipo === 'conferir' ? 'Lançar aviso' : it.tipo === 'fatura' ? 'Lançar fatura' : 'Confirmar compra';
+  // Ajusta o formulário padrão de despesa: sem a troca de tipo, com o texto recebido no topo e o botão de descartar no fim
+  sh.innerHTML = sh.innerHTML
+    .replace(/<div class="seg">[\s\S]*?<\/div>/, '')
+    .replace(/<h3>[^<]*<\/h3>/, '<h3>' + titulo + '</h3>')
+    .replace(/(<div class="sheet-h">[\s\S]*?<\/button><\/div>)/, function (m) { return m + topo; })
+    .replace(/(<button class="btn pri" data-act="salvar"[^>]*>)[^<]*(<\/button>)/, function (m, a, b) {
+      return a + (S.salvando ? 'Salvando…' : 'Confirmar e lançar') + b + (S.F.diferenca ? '' : '<button class="btn del" data-act="pDescartar">Descartar pendência</button>');
+    });
+};
+
+function pExecutar(fn, args, msg) { return executar(fn, args, msg); }
+const _salvarBase = ACT.salvar;
+Object.assign(ACT, {
+  salvar: function () {
+    if (S.salvando || !S.F) return;
+    const F = S.F;
+    if (F.kind === 'pf') return pExecutar('pendConferirFatura', [F.pend, F.obs.trim()], 'Fatura conferida ✓');
+    if (F.kind === 'pc') {
+      const fin = String(F.finais || '').split(/[\s,;]+/).filter(Boolean);
+      if (!String(F.nome || '').trim()) return toast('Dê um nome ao cartão.', true);
+      if (fin.some(function (x) { return !/^\d{4}$/.test(x); })) return toast('Use só os 4 últimos números de cada cartão.', true);
+      const dia = String(F.fecha || '').trim();
+      if (dia && !(+dia >= 1 && +dia <= 31)) return toast('O dia de fechamento vai de 1 a 31.', true);
+      return pExecutar('pendSalvarCartao', [{ id: F.id, nome: F.nome.trim(), finais: fin.join(', '), fecha: dia ? +dia : '', forma: F.forma }], 'Cartão salvo');
+    }
+    if (F.pend) {
+      const p = payloadForm(), erro = validarForm(p);
+      if (erro) return toast(erro, true);
+      return pExecutar('pendConfirmar', [F.pend, p, { diferenca: !!F.diferenca }], 'Lançado ✓');
+    }
+    return _salvarBase.apply(null, arguments);
+  },
+  pSeparar: function () { if (!S.salvando && S.F && S.F.pend) pExecutar('pendSeparar', [S.F.pend], 'Separada em duas pendências'); },
+  pFiltro: function (el) { S.pfiltro = el.dataset.v; render(); },
+  pAbrir: function (el) {
+    const it = pAchar(el.dataset.id); if (!it) return;
+    if (it.tipo === 'fatura' && pDados().modoFatura === 'conferencia') {
+      S.F = { kind: 'pf', pend: it.id, obs: '' }; pFormFatura(); return pAbrirSheet();
+    }
+    pAbrirDespesa(it);
+  },
+  pDiferenca: function () {
+    const it = pAchar(S.F.pend), c = pConferencia(it);
+    pAbrirDespesa(it, Math.round(c.dif * 100) / 100, 'Diferença da fatura ' + (c.cartao ? c.cartao.nome : it.banco));
+    S.F.diferenca = true; S.F.forma = c.cartao && c.cartao.forma || S.F.forma; S.F.comp = c.ym; S.F.compManual = true; desenharForm();
+  },
+  pDescartar: function (el) {
+    if (S.salvando) return;
+    if (!el.classList.contains('armed')) {
+      const txt = el.textContent; el.classList.add('armed'); el.textContent = 'Toque de novo para descartar';
+      setTimeout(function () { if (document.body.contains(el)) { el.classList.remove('armed'); el.textContent = txt; } }, 3500);
+      return;
+    }
+    pExecutar('pendDescartar', [S.F.pend], 'Pendência descartada');
+  },
+  pModo: function (el) {
+    if (el.dataset.v === pDados().modoFatura) return;
+    api('pendSalvarModo', el.dataset.v).then(function (d) { receber(d); toast('Ajuste salvo'); }).catch(function (e) { toast(e.message, true); });
+  },
+  pCartao: function (el) {
+    const c = pDados().cartoes.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!c) return;
+    S.F = { kind: 'pc', id: c.id, nome: c.nome, finais: c.finais || '', fecha: c.fecha || '', forma: c.forma || '', nova: null };
+    pFormCartao(); pAbrirSheet();
+  }
+});
 
 /* O app instalável não traz dados de exemplo: tudo vem da sua planilha. */
 const Demo = {};

@@ -1,6 +1,6 @@
-/* Finanças 3.0 — service worker: guarda a tela do app para abrir rápido e sem internet.
+/* Finanças 3.1 — service worker: guarda a tela do app para abrir rápido e sem internet.
    Os dados NÃO passam por aqui: as chamadas à planilha (script.google.com) seguem direto, sem cache. */
-const CACHE = 'financas-3.0.0';
+const CACHE = 'financas-3.1.1';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
