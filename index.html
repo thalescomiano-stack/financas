@@ -299,6 +299,45 @@ textarea.inp{resize:vertical;min-height:58px}
 .kav img{width:100%;height:100%;object-fit:cover}
 .kav:has(img){background:var(--card2)}
 .kavb.sm .kav{outline:0}
+.seg.dois{grid-template-columns:1fr 1fr}
+.orc-top .big{font-size:26px;font-weight:750;letter-spacing:-.02em;line-height:1.15}
+.orc-top .big small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
+.obar{position:relative;height:10px;border-radius:99px;background:var(--line);margin:12px 0 6px}
+.obar>i{display:block;height:100%;max-width:100%;border-radius:99px;background:var(--green)}
+.obar>i.soon,.item .cbar u.soon{background:var(--amber)}
+.obar>i.late,.item .cbar u.late{background:var(--red)}
+.item .cbar u.ok{background:var(--green)}
+.obar>em{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--text);opacity:.5;border-radius:2px}
+.obar-lbl{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.orc-top .kpis{margin-top:14px;grid-template-columns:repeat(3,1fr)}
+.orc-top .kpi b{font-size:15px}
+.item .vl .ctag{margin-bottom:3px}
+.fmes{display:flex;align-items:center;gap:12px;padding:12px 0;width:100%;text-align:left;border-bottom:1px solid var(--line)}
+.fmes .tx{flex:1;min-width:0}
+.fmes .tx b{display:block;font-weight:650;text-transform:capitalize}
+.fmes .tx small{display:block;color:var(--muted);font-size:12.5px}
+.fmes .vl{text-align:right;font-weight:700;white-space:nowrap}
+.fmes .vl small{display:block;font-size:12px;font-weight:600}
+.fmes .seta{color:var(--muted);font-size:13px;transition:transform .15s}
+.fmes.on .seta{transform:rotate(90deg)}
+.fdet{background:var(--card2);border-radius:16px;padding:12px;margin:8px 0 12px}
+.fdet .kpis .kpi{background:var(--card)}
+.fdet .kpi small{font-size:11.5px}
+.fdet .kpi b{font-size:15px}
+.fdet .item{padding:9px 0}
+.fdet .item .em{width:36px;height:36px;font-size:17px;border-radius:12px}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fbtns .btn{width:auto;flex:1;padding:11px 12px;font-size:14px;border-radius:14px}
+.ftit{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:12px 2px 2px}
+.olinha{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.olinha:last-child{border-bottom:0}
+.olinha span{color:var(--muted)}
+.fban-t{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.fban-t .em{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:none}
+.fban-t .tx b{display:block;font-weight:650}
+.fban-t .tx small{display:block;color:var(--muted);font-size:12.5px}
+.fmes .tx b .ctag{margin-left:6px;text-transform:none;vertical-align:1px}
+.fdet .btn.del{margin-top:8px;padding:11px;font-size:14px}
 </style>
 </head>
 <body>
@@ -446,7 +485,7 @@ function resumo(ym) {
 /* Patrimônio: o servidor calcula com a mesma lógica do seu Controle Patrimonial */
 const CORES_CLASSE = { 'FII': '#2f6f9f', 'Ação': '#b7791f', 'Exterior': '#7a4fa0', 'Reserva': '#1f8a6a', 'Bruna': '#c2577e' };
 const ICON_CLASSE = { 'FII': '🏢', 'Ação': '📊', 'Exterior': '🌎', 'Reserva': '🛟', 'Bruna': '👛' };
-const BLOCOS = ['Patrimônio Total', 'Patrimônio Parcial', 'Reserva', 'Bruna', 'FII', 'Ação', 'Exterior'];
+const BLOCOS = ['Patrimônio Total', 'Patrimônio Parcial', 'Reserva', 'Bruna', 'FII', 'Ação', 'Exterior', 'Orçamento'];
 function somaK(l, k) { return l.reduce(function (s, a) { return s + (a[k] || 0); }, 0); }
 function sinal(v) { return (v > 0.004 ? '+' : v < -0.004 ? '−' : '') + brl(Math.abs(v)); }
 function pctS(v) { return (v > 0 ? '+' : '') + pct(v); }
@@ -563,6 +602,7 @@ function telaInicio() {
     '<div class="pill"><span class="ic">↓</span><div><small>Despesas</small><b>' + brl(r.desp) + '</b></div></div></div>' +
     '<div class="meter"><i style="width:' + (uso * 100) + '%"></i></div>' +
     '<div class="meter-lbl">' + (r.rec > 0 ? 'Despesas usaram ' + pct(r.desp / r.rec) + ' da receita do mês' : 'Nenhuma receita lançada neste mês') + '</div></section>';
+  h += fBannerInicio() + oCardInicio();
 
   // Para onde foi o dinheiro
   h += '<section class="card"><h2>Para onde foi o dinheiro <small>' + cats.length + ' categorias</small></h2>';
@@ -734,16 +774,8 @@ function telaPatri() {
     '<div class="chips sm">' + Object.keys(nomesAp).map(function (k) { return '<button class="chip' + (k === ap ? ' on' : '') + '" data-act="aporte" data-v="' + k + '">' + nomesAp[k] + '</button>'; }).join('') + '</div>' +
     barras(itensAp, corAp[ap], S.mes, nAp ? totAp / nAp : 0) + '</section>';
 
-  // Observações por bloco
-  const fb = S.obsFiltro || 'Todos';
-  const lista = p.obs.filter(function (o) { return fb === 'Todos' || o.bloco === fb; });
-  h += '<section class="card"><h2>Observações <button class="link" data-act="obsNova" data-b="' + esc(fb === 'Todos' ? 'Patrimônio Total' : fb) + '">+ Nova</button></h2>' +
-    '<div class="chips sm">' + ['Todos'].concat(BLOCOS).map(function (b) { return '<button class="chip' + (b === fb ? ' on' : '') + '" data-act="obsFiltro" data-v="' + esc(b) + '">' + esc(b) + '</button>'; }).join('') + '</div>' +
-    (lista.length ? lista.slice(0, S.obsTudo ? 999 : 6).map(function (o) {
-      const corpo = bolha('📝', CORES_CLASSE[o.bloco] || COR.nota) + '<span class="tx"><b>' + esc(o.texto) + '</b><small>' + esc(o.data + ' · ' + o.bloco + (o.id ? '' : ' · do lançamento')) + '</small></span>';
-      return o.id ? '<button class="item" data-act="obsAbrir" data-id="' + esc(o.id) + '">' + corpo + '</button>' : '<div class="item">' + corpo + '</div>';
-    }).join('') + (lista.length > 6 && !S.obsTudo ? '<button class="link" data-act="obsTudo" style="margin-top:8px">Ver todas (' + lista.length + ')</button>' : '')
-      : '<div class="vazio">Nenhuma observação neste bloco.</div>') + '</section>';
+  // Fechamentos mensais, com as observações de cada mês
+  h += fCard();
 
   // Ativos encerrados (vendas do sistema + vendas antigas)
   const enc = p.encerrados, totEnc = somaK(enc, 'lucro') + somaK(enc, 'proventos');
@@ -765,7 +797,7 @@ function telaPatri() {
         '<span class="vl ' + (sai ? 'neg' : 'pos') + '">' + (sai ? '-' : '+') + brl(brlTot) + '</span></button>';
     }).join('') : '<div class="vazio">Nenhuma movimentação neste mês.</div>') + '</section>';
 
-  h += '<div class="nota">O patrimônio do mês vai sozinho para o Histórico a cada lançamento e todo dia às 19h: ativos pelo custo, reserva com o rendimento líquido e Bruna.</div>';
+  h += '<div class="nota">O valor do mês é calculado a cada lançamento e todo dia às 19h: ativos pelo custo, reserva com o rendimento líquido e Bruna. O mês só fecha quando você toca em Fechar.</div>';
   return h;
 }
 
@@ -2153,7 +2185,7 @@ Object.assign(ACT, {
 
 /* =====================================================================
  * Pendências automáticas: compras dos cartões, faturas fechadas e
- * boletos no CPF chegam pelo MacroDroid (SMS e notificações) e pelo
+ * boletos no CPF chegam pelo Automate (SMS e notificações) e pelo
  * Gmail, e esperam aqui até você confirmar ou descartar.
  * ===================================================================== */
 const P_TIPOS = [['todas', 'Todas'], ['compra', 'Compras'], ['fatura', 'Faturas'], ['boleto', 'Boletos'], ['conferir', 'Conferir']];
@@ -2242,7 +2274,7 @@ function telaPend() {
         '<span class="vl">' + (x.valor ? brl(x.valor) : '') + '<small>' + (dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : 'em ' + dias + ' dias') + '</small></span></div>';
     }).join('') + '</section>';
   }
-  h += '<div class="nota">Chegam pelo MacroDroid (SMS e notificações do Bradesco e do Nubank) e pelo Gmail (faturas e boletos do Nubank). O mesmo aviso que chega por SMS e pelo app vira uma pendência só.' +
+  h += '<div class="nota">Chegam pelo Automate (SMS e notificações do Bradesco e do Nubank) e pelo Gmail (faturas e boletos do Nubank). O mesmo aviso que chega por SMS e pelo app vira uma pendência só.' +
     (P.fontes && P.fontes.length ? '<br>Último recebimento: ' + esc(P.fontes.map(function (x) { return x.nome + ' ' + pHora(x.ultimo); }).join(' · ')) : '') + '</div>';
   return h;
 }
@@ -2404,6 +2436,358 @@ if (window.matchMedia) {
   const aoMudarTema = function () { if (S.dados) render(); };
   if (mqTema.addEventListener) mqTema.addEventListener('change', aoMudarTema); else if (mqTema.addListener) mqTema.addListener(aoMudarTema);
 }
+/* =====================================================================
+ * Orçamento por categoria (Lançamentos > Orçamento) e fechamentos
+ * mensais com observações (Patrimônio).
+ * O limite de uma categoria vale a partir do mês escolhido e segue nos
+ * meses seguintes até ser mudado; os meses anteriores guardam o limite
+ * que valia na época.
+ * ===================================================================== */
+const O_KINDS = ['ol', 'os', 'of', 'fc'];
+function oLimites() { return ((S.dados && S.dados.orcamento) || {}).limites || []; }
+function oLimReg(cat, ym) {
+  let b = null;
+  oLimites().forEach(function (l) { if (l.cat === cat && l.desde <= ym && (!b || l.desde > b.desde)) b = l; });
+  return b;
+}
+function oLimite(cat, ym) { const b = oLimReg(cat, ym); return b && b.valor > 0 ? b.valor : 0; }
+function oTemLimites(ym) { return oLimites().some(function (l) { return l.desde <= ym && l.valor > 0 && oLimite(l.cat, ym) > 0; }); }
+// Média dos últimos n meses que tiveram alguma despesa (meses vazios no começo não puxam a média para baixo)
+function oMedia(cat, ym, n) {
+  let s = 0, k = 0;
+  for (let i = 1; i <= n; i++) { const r = resumo(ymAdd(ym, -i)); if (r.desp > 0) { s += r.cats[cat] || 0; k++; } }
+  return k ? s / k : 0;
+}
+function oSt(g, L) {
+  if (!(L > 0)) return { c: 'mut', t: 'Sem limite', lvl: 0 };
+  const p = g / L;
+  return p > 1.0001 ? { c: 'late', t: 'Passou', lvl: 3 } : p >= 0.8 ? { c: 'soon', t: Math.round(p * 100) + '%', lvl: 2 } : { c: 'ok', t: Math.round(p * 100) + '%', lvl: 1 };
+}
+function oResumo(ym) {
+  const r = resumo(ym), cats = Object.keys(S.dados.config.categorias);
+  Object.keys(r.cats).forEach(function (c) { if (cats.indexOf(c) < 0) cats.push(c); });
+  oLimites().forEach(function (l) { if (cats.indexOf(l.cat) < 0 && oLimite(l.cat, ym) > 0) cats.push(l.cat); });
+  const linhas = cats.map(function (c) { const g = r.cats[c] || 0, L = oLimite(c, ym); return { cat: c, gasto: g, lim: L, st: oSt(g, L) }; });
+  const comLim = linhas.filter(function (x) { return x.lim > 0; });
+  const limT = somaK(comLim, 'lim'), gastoLim = somaK(comLim, 'gasto');
+  return {
+    linhas: linhas, comLim: comLim, semLim: linhas.filter(function (x) { return !(x.lim > 0) && x.gasto > 0; }),
+    limT: limT, gastoLim: gastoLim, gastoSem: r.desp - gastoLim, desp: r.desp,
+    nPassou: comLim.filter(function (x) { return x.st.lvl === 3; }).length, nPerto: comLim.filter(function (x) { return x.st.lvl === 2; }).length
+  };
+}
+// Ritmo do mês corrente: que parte do mês já passou (marca na barra)
+function oRitmo(ym) {
+  const h = S.dados.hoje;
+  if (h.slice(0, 7) !== ym) return null;
+  const dias = new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0).getDate(), dia = +h.slice(8, 10);
+  return { dia: dia, dias: dias, f: dia / dias };
+}
+function oBarra(g, L, ritmo) {
+  const st = oSt(g, L), w = L > 0 ? Math.min(100, g / L * 100) : 0;
+  return '<div class="obar"><i class="' + st.c + '" style="width:' + w + '%"></i>' + (ritmo ? '<em style="left:' + (ritmo.f * 100) + '%" title="Hoje"></em>' : '') + '</div>';
+}
+function oSobra(x) {
+  if (!(x.lim > 0)) return x.gasto > 0 ? brl(x.gasto) + ' no mês' : 'Sem gasto';
+  const d = x.lim - x.gasto;
+  return d >= 0 ? 'Restam ' + brl(d) : 'Passou ' + brl(-d);
+}
+function oLinha(x) {
+  const cor = corCat(x.cat), w = x.lim > 0 ? Math.min(100, x.gasto / x.lim * 100) : 0;
+  return '<button class="item" data-act="oAbrir" data-cat="' + esc(x.cat) + '">' + bolha(ICON_CAT[x.cat] || '🧾', cor) +
+    '<span class="tx"><b>' + esc(x.cat) + '</b><small>' + (x.lim > 0 ? brl(x.gasto) + ' de ' + brl(x.lim) : (x.gasto > 0 ? 'Gasto ' + brl(x.gasto) + ' · toque para pôr limite' : 'Toque para pôr limite')) + '</small>' +
+    (x.lim > 0 ? '<span class="cbar"><u class="' + x.st.c + '" style="width:' + w + '%"></u></span>' : '') + '</span>' +
+    '<span class="vl">' + cTag(x.st.c, x.st.t) + '<small>' + esc(oSobra(x)) + '</small></span></button>';
+}
+function oSeg() {
+  const s = S.lsub || 'lista';
+  return '<div class="seg dois">' + [['lista', 'Lançamentos'], ['orc', 'Orçamento']].map(function (o) {
+    return '<button data-act="lsub" data-v="' + o[0] + '"' + (s === o[0] ? ' class="on"' : '') + '>' + o[1] + '</button>';
+  }).join('') + '</div>';
+}
+function oNotas(ym) {
+  return S.dados.patri.obs.filter(function (o) { return o.bloco === 'Orçamento' && o.iso.slice(0, 7) === ym; });
+}
+function oNotaItem(o) {
+  const corpo = bolha('📝', COR.nota) + '<span class="tx"><b>' + esc(o.texto) + '</b><small>' + esc(o.data + ' · ' + o.bloco) + '</small></span>';
+  return o.id ? '<button class="item" data-act="obsAbrir" data-id="' + esc(o.id) + '">' + corpo + '</button>' : '<div class="item">' + corpo + '</div>';
+}
+
+function telaOrc() {
+  const ym = S.mes, R = oResumo(ym), rit = oRitmo(ym), nomeMes = MESES[+ym.slice(5, 7) - 1];
+  let h = '';
+  if (!R.comLim.length) {
+    h += '<section class="card"><div class="vazio"><span class="big">🎯</span><b style="display:block;color:var(--text);font-size:16px;margin-bottom:6px">Nenhum limite em ' + esc(nomeMes) + '</b>' +
+      'Defina quanto quer gastar por mês em cada categoria. O limite segue nos meses seguintes até você mudar.<br><br>' +
+      '<button class="btn pri" data-act="oSugerir">Sugerir pela média de 3 meses</button></div></section>';
+  } else {
+    const disp = R.limT - R.gastoLim;
+    h += '<section class="card orc-top"><h2>Orçamento de ' + esc(nomeMes) + ' <small>' + R.comLim.length + ' com limite</small></h2>' +
+      '<div class="big">' + brl(R.gastoLim) + ' <small>de ' + brl(R.limT) + '</small></div>' + oBarra(R.gastoLim, R.limT, rit) +
+      '<div class="obar-lbl"><span>' + pct(R.limT ? R.gastoLim / R.limT : 0) + ' usado</span><span>' + (rit ? 'Hoje é dia ' + rit.dia + ' de ' + rit.dias + ' (' + Math.round(rit.f * 100) + '% do mês)' : '') + '</span></div>' +
+      '<div class="kpis"><div class="kpi"><small>' + (disp >= 0 ? 'Disponível' : 'Passou') + '</small><b class="' + (disp >= 0 ? 'pos' : 'neg') + '">' + brl(Math.abs(disp)) + '</b></div>' +
+      '<div class="kpi"><small>Acima do limite</small><b class="' + (R.nPassou ? 'neg' : '') + '">' + R.nPassou + '</b></div>' +
+      '<div class="kpi"><small>Sem limite</small><b>' + brl(R.gastoSem) + '</b></div></div></section>';
+  }
+  const comLim = R.comLim.slice().sort(function (a, b) { return b.st.lvl - a.st.lvl || (b.gasto / b.lim) - (a.gasto / a.lim); });
+  const semLim = R.linhas.filter(function (x) { return !(x.lim > 0); }).sort(function (a, b) { return b.gasto - a.gasto || a.cat.localeCompare(b.cat, 'pt-BR'); });
+  if (comLim.length) h += '<section class="card"><h2>Por categoria <button class="link" data-act="oSugerir">Sugerir limites</button></h2>' + comLim.map(oLinha).join('') + '</section>';
+  if (semLim.length) h += '<div class="grp">Sem limite</div><section class="card" style="margin-top:6px;padding:4px 16px">' + semLim.map(oLinha).join('') + '</section>';
+  const notas = oNotas(ym);
+  h += '<section class="card"><h2>Notas do orçamento <button class="link" data-act="oNota">+ Nota</button></h2>' +
+    (notas.length ? notas.map(oNotaItem).join('') : '<div class="vazio" style="padding:12px 8px">Nenhuma nota em ' + esc(nomeMes) + '. Ex.: “Presentes de Natal pesaram em Compras”.</div>') + '</section>';
+  h += '<div class="nota">Despesas parceladas contam só a parcela de cada mês. O limite vale do mês escolhido em diante; os meses anteriores guardam o limite da época.</div>';
+  return h;
+}
+
+function oCardInicio() {
+  const ym = S.mes, nomeMes = MESES[+ym.slice(5, 7) - 1];
+  if (!oTemLimites(ym)) {
+    return '<section class="card"><h2>Orçamento <button class="link" data-act="oVer">Definir limites</button></h2>' +
+      '<div class="sub" style="margin:0">Ponha um limite por categoria e acompanhe aqui quanto ainda pode gastar em ' + esc(nomeMes) + '.</div></section>';
+  }
+  const R = oResumo(ym), rit = oRitmo(ym), disp = R.limT - R.gastoLim;
+  const top = R.comLim.slice().sort(function (a, b) { return b.st.lvl - a.st.lvl || (b.gasto / b.lim) - (a.gasto / a.lim); }).slice(0, 3);
+  return '<section class="card orc-top"><h2>Orçamento de ' + esc(nomeMes) + ' <button class="link" data-act="oVer">Ver tudo</button></h2>' +
+    '<div class="big">' + brl(R.gastoLim) + ' <small>de ' + brl(R.limT) + '</small></div>' + oBarra(R.gastoLim, R.limT, rit) +
+    '<div class="obar-lbl"><span class="' + (disp >= 0 ? 'pos' : 'neg') + '">' + (disp >= 0 ? 'Disponível ' + brl(disp) : 'Passou ' + brl(-disp)) + '</span><span>' +
+    (R.nPassou ? R.nPassou + (R.nPassou === 1 ? ' categoria acima' : ' categorias acima') : R.nPerto ? R.nPerto + ' perto do limite' : 'Tudo dentro do limite') + '</span></div>' +
+    top.map(oLinha).join('') + '</section>';
+}
+
+/* ---------- Fechamentos mensais (Patrimônio) ---------- */
+function fObsDoMes(ym, bloco) {
+  return S.dados.patri.obs.filter(function (o) { return o.iso.slice(0, 7) === ym && (!bloco || bloco === 'Todos' || o.bloco === bloco); });
+}
+function fMeses() {
+  const p = S.dados.patri, hojeYM = S.dados.hoje.slice(0, 7), fb = S.obsFiltro || 'Todos';
+  const lista = p.meses.filter(function (m) { return m.mes <= hojeYM && (m.patrimonio > 0 || fObsDoMes(m.mes).length); });
+  const out = lista.map(function (m, i) {
+    const ant = i > 0 ? lista[i - 1] : null, varV = ant && ant.patrimonio > 0 && m.patrimonio > 0 ? m.patrimonio - ant.patrimonio : null;
+    return { m: m, ant: ant, varV: varV, varP: varV != null ? varV / ant.patrimonio : null, atual: m.mes === hojeYM, fechado: !!m.fechado };
+  }).reverse();
+  return fb === 'Todos' ? out : out.filter(function (f) { return fObsDoMes(f.m.mes, fb).length; });
+}
+function fUltimoDia(ym) { return ym + '-' + pad(new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0).getDate()); }
+function fStatusTxt(f) {
+  const m = f.m;
+  if (f.fechado) return 'Fechado' + (m.fechadoEm && m.fechadoEm !== 'hist' ? ' em ' + dataBR(m.fechadoEm.slice(0, 10)) : '');
+  return f.atual ? 'Aberto, mês em andamento' : 'Aberto, falta fechar';
+}
+// Meses que já acabaram e ainda não foram fechados (o mais recente primeiro)
+function fPendentes() {
+  const hojeYM = S.dados.hoje.slice(0, 7);
+  return S.dados.patri.meses.filter(function (m) { return m.mes < hojeYM && !m.fechado && (m.patrimonio > 0 || resumo(m.mes).desp > 0); })
+    .map(function (m) { return m.mes; }).sort().reverse();
+}
+function fBannerInicio() {
+  const l = fPendentes();
+  if (!l.length) return '';
+  const ym = l[0], nome = MESES[+ym.slice(5, 7) - 1];
+  return '<section class="card fban"><div class="fban-t"><span class="em" style="background:' + COR.nota + '1f">🗓️</span><span class="tx"><b>' +
+    esc(nome.charAt(0).toUpperCase() + nome.slice(1)) + ' ainda não foi fechado</b><small>' +
+    (l.length > 1 ? l.length + ' meses sem fechamento. ' : '') + 'Confira os valores e registre o fechamento.</small></span></div>' +
+    '<button class="btn pri" data-act="fFechar" data-m="' + esc(ym) + '">Fechar ' + esc(nome) + '</button></section>';
+}
+function fDetalhe(f) {
+  const m = f.m, r = resumo(m.mes), notas = fObsDoMes(m.mes, S.obsFiltro), lim = oTemLimites(m.mes) ? oResumo(m.mes) : null;
+  const orcTxt = !lim ? 'Sem limites' : lim.nPassou ? lim.nPassou + (lim.nPassou === 1 ? ' acima' : ' acima') : 'Dentro';
+  return '<div class="fdet"><div class="kpis">' +
+    '<div class="kpi"><small>Patrimônio' + (f.fechado ? '' : ' (calculado)') + '</small><b>' + (m.patrimonio > 0 ? brl(m.patrimonio) : '—') + '</b></div>' +
+    '<div class="kpi"><small>Variação no mês</small><b class="' + (f.varV == null ? '' : cls(f.varV)) + '">' + (f.varV == null ? '—' : sinal(f.varV)) + '</b></div>' +
+    '<div class="kpi"><small>Proventos</small><b>' + brl(m.proventos) + '</b></div>' +
+    '<div class="kpi"><small>Aportes em ativos</small><b>' + brl(m.aportes) + '</b></div>' +
+    '<div class="kpi"><small>Saldo do mês</small><b class="' + cls(r.saldo) + '">' + (r.rec || r.desp ? sinal(r.saldo) : '—') + '</b></div>' +
+    '<div class="kpi"><small>Orçamento</small><b class="' + (lim && lim.nPassou ? 'neg' : lim ? 'pos' : '') + '">' + esc(orcTxt) + '</b></div></div>' +
+    ((m.reserva || m.bruna) ? '<div class="sub" style="margin:10px 2px 0">' + [m.reserva ? 'Reserva ' + sinal(m.reserva) : '', m.bruna ? 'Bruna ' + sinal(m.bruna) : ''].filter(Boolean).join(' · ') + '</div>' : '') +
+    '<div class="ftit">Observações</div>' + (notas.length ? notas.map(function (o) {
+      const corpo = bolha('📝', CORES_CLASSE[o.bloco] || COR.nota) + '<span class="tx"><b>' + esc(o.texto) + '</b><small>' + esc(o.data + ' · ' + o.bloco + (o.id ? '' : ' · do lançamento')) + '</small></span>';
+      return o.id ? '<button class="item" data-act="obsAbrir" data-id="' + esc(o.id) + '">' + corpo + '</button>' : '<div class="item">' + corpo + '</div>';
+    }).join('') : '<div class="sub" style="margin:6px 2px 0">Nenhuma observação neste mês.</div>') +
+    (f.fechado
+      ? '<div class="fbtns"><button class="btn sec" data-act="fObs" data-m="' + esc(m.mes) + '">+ Observação</button>' +
+        '<button class="btn sec" data-act="fEditar" data-m="' + esc(m.mes) + '">Corrigir valor</button></div>' +
+        '<button class="btn del" data-act="fReabrir" data-m="' + esc(m.mes) + '">Reabrir ' + esc(MESES[+m.mes.slice(5, 7) - 1]) + '</button>'
+      : '<button class="btn pri" data-act="fFechar" data-m="' + esc(m.mes) + '" style="margin-top:12px">Fechar ' + esc(MESES[+m.mes.slice(5, 7) - 1]) + '</button>' +
+        '<div class="fbtns"><button class="btn sec" data-act="fObs" data-m="' + esc(m.mes) + '">+ Observação</button></div>' +
+        '<div class="sub" style="margin:8px 2px 0">' + (f.atual ? 'O valor é calculado a cada lançamento e todo dia às 19h. O mês só fecha quando você tocar em Fechar.' : 'Valor calculado até o último dia do mês. Confira e toque em Fechar para registrar.') + '</div>') + '</div>';
+}
+function fCard() {
+  const fb = S.obsFiltro || 'Todos', lista = fMeses();
+  const abertoM = S.fechAberto === undefined ? (lista[0] && lista[0].m.mes) : S.fechAberto;
+  const vis = lista.slice(0, S.fechTudo ? 999 : 6);
+  let h = '<section class="card"><h2>Fechamentos mensais <button class="link" data-act="obsNova" data-b="' + esc(fb === 'Todos' ? 'Patrimônio Total' : fb) + '">+ Observação</button></h2>' +
+    '<div class="chips sm scroll">' + ['Todos'].concat(BLOCOS).map(function (b) { return '<button class="chip' + (b === fb ? ' on' : '') + '" data-act="obsFiltro" data-v="' + esc(b) + '">' + esc(b) + '</button>'; }).join('') + '</div>';
+  if (!vis.length) return h + '<div class="vazio">Nenhum mês com observação neste bloco.</div></section>';
+  h += vis.map(function (f) {
+    const m = f.m, n = fObsDoMes(m.mes, fb).length, on = m.mes === abertoM;
+    return '<button class="fmes' + (on ? ' on' : '') + '" data-act="fAbrir" data-m="' + esc(m.mes) + '"><span class="seta">›</span>' +
+      '<span class="tx"><b>' + esc(ymLabel(m.mes)) + (!f.fechado && !f.atual ? ' ' + cTag('soon', 'Falta fechar') : '') + '</b><small>' + esc(fStatusTxt(f)) + (n ? ' · 📝 ' + n : '') + '</small></span>' +
+      '<span class="vl">' + (m.patrimonio > 0 ? brl(m.patrimonio) : '—') + (f.varV != null ? '<small class="' + cls(f.varV) + '">' + sinal(f.varV) + ' (' + pctS(f.varP) + ')</small>' : '') + '</span></button>' +
+      (on ? fDetalhe(f) : '');
+  }).join('');
+  if (lista.length > 6 && !S.fechTudo) h += '<button class="link" data-act="fTudo" style="margin-top:10px">Ver todos os ' + lista.length + ' meses</button>';
+  return h + '</section>';
+}
+
+/* ---------- Formulários: limite (ol), sugestão (os), fechamento (of) ---------- */
+function oAbrirSheet(F) { S.F = F; desenharForm(); document.getElementById('ov').classList.add('on'); document.getElementById('sheet').classList.add('on'); }
+function oSugestoes(ym) {
+  return oResumo(ym).linhas.map(function (x) {
+    const med = oMedia(x.cat, ym, 3);
+    return { cat: x.cat, atual: x.lim, sug: med > 0 ? Math.ceil(med / 10) * 10 : 0 };
+  }).filter(function (x) { return x.sug > 0; }).sort(function (a, b) { return b.sug - a.sug; });
+}
+function oFormHtml() {
+  const F = S.F;
+  let h = '<div class="grab"></div><div class="sheet-h"><h3>';
+  if (F.kind === 'ol') {
+    const ym = S.mes, g = resumo(ym).cats[F.cat] || 0, med = oMedia(F.cat, ym, 3), passado = resumo(ymAdd(ym, -1)).cats[F.cat] || 0;
+    const subs = {}; itensDoMes(ym).forEach(function (it) { if (it.k === 'd' && it.ref.cat === F.cat) { const k = it.ref.sub || 'Outros'; subs[k] = (subs[k] || 0) + it.valor; } });
+    const ls = Object.keys(subs).sort(function (a, b) { return subs[b] - subs[a]; });
+    const sug = [[med, 'Média de 3 meses'], [passado, 'Mês passado'], [g, 'Gasto de ' + MES_CURTO[+ym.slice(5, 7) - 1]]].filter(function (x) { return x[0] > 0; });
+    h += 'Limite de ' + esc(F.cat) + '</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div>' +
+      '<div class="valor d"><small>Limite por mês</small><input id="fValor" data-f="valor" inputmode="numeric" autocomplete="off" value="' + esc(brl(F.cents / 100)) + '"></div>' +
+      (sug.length ? '<div class="chips" style="justify-content:center;margin:-4px 0 16px">' + sug.map(function (x) {
+        const c = Math.ceil(x[0] / 10) * 1000;
+        return '<button class="chip" data-act="oSug" data-v="' + c + '">' + esc(x[1]) + ': ' + brl(c / 100) + '</button>';
+      }).join('') + '</div>' : '') +
+      '<div class="fld"><label>Vale a partir de</label><select class="inp" data-f="desde">' + opcoesMes(ym, F.desde) + '</select></div>' +
+      '<div class="fld"><label>Gasto em ' + esc(ymLabel(ym)) + '</label><div class="calc" style="display:block;font-weight:500;margin:0">' +
+      (ls.length ? ls.map(function (s) { return '<div class="olinha"><span>' + esc((ICON_SUB[s] ? ICON_SUB[s] + ' ' : '') + s) + '</span><b>' + brl(subs[s]) + '</b></div>'; }).join('') +
+        '<div class="olinha"><b>Total</b><b>' + brl(g) + '</b></div>' : '<div class="olinha"><span>Nenhuma despesa nesta categoria</span><b>' + brl(0) + '</b></div>') + '</div></div>' +
+      '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : 'Salvar limite') + '</button>' +
+      (g > 0 ? '<button class="btn sec" data-act="oVerLanc" style="margin-top:10px">Ver lançamentos de ' + esc(F.cat) + '</button>' : '') +
+      (F.temLimite ? '<button class="btn del" data-act="excluir">Tirar o limite a partir deste mês</button>' : '');
+  } else if (F.kind === 'os') {
+    const l = oSugestoes(S.mes);
+    h += 'Sugerir limites</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div>' +
+      '<div class="sub" style="margin:-4px 2px 12px">Média das despesas dos últimos 3 meses de cada categoria, arredondada para cima de 10 em 10. Valem a partir de ' + esc(ymLabel(S.mes)) + ' e dá para ajustar cada um depois.</div>' +
+      (l.length ? '<div class="calc" style="display:block;font-weight:500">' + l.map(function (x) {
+        return '<div class="olinha"><span>' + esc((ICON_CAT[x.cat] || '🧾') + ' ' + x.cat) + (x.atual ? ' · hoje ' + brl(x.atual) : '') + '</span><b>' + brl(x.sug) + '</b></div>';
+      }).join('') + '<div class="olinha"><b>Total por mês</b><b>' + brl(somaK(l, 'sug')) + '</b></div></div>' +
+        '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : 'Usar estes limites') + '</button>'
+        : '<div class="vazio">Ainda não há despesas nos 3 meses anteriores para sugerir.</div>');
+  } else if (F.kind === 'fc') {
+    const m = mesP(F.mes), r = resumo(F.mes), lim = oTemLimites(F.mes) ? oResumo(F.mes) : null, nome = MESES[+F.mes.slice(5, 7) - 1], hojeYM = S.dados.hoje.slice(0, 7);
+    const linha = function (a, b, c) { return '<div class="olinha"><span>' + a + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + b + '</b></div>'; };
+    h += 'Fechar ' + esc(ymLabel(F.mes)) + '</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div>' +
+      (F.mes === hojeYM ? '<div class="calc" style="display:block;font-weight:500;background:var(--red-soft)">' + esc(nome.charAt(0).toUpperCase() + nome.slice(1)) + ' ainda não acabou. O que você lançar depois neste mês não muda o valor fechado; para refazer, reabra o mês.</div>' : '') +
+      '<div class="valor i"><small>Patrimônio no fim do mês</small><input id="fValor" data-f="valor" inputmode="numeric" autocomplete="off" value="' + esc(brl(F.cents / 100)) + '"></div>' +
+      (F.calc > 0 && Math.round(F.calc * 100) !== F.cents ? '<div class="chips" style="justify-content:center;margin:-4px 0 14px"><button class="chip" data-act="fUsarCalc">Usar o calculado: ' + brl(F.calc) + '</button></div>' : '') +
+      '<div class="fld"><label>Conferência</label><div class="calc" style="display:block;font-weight:500;margin:0">' +
+      linha('Calculado pelo app', F.calc > 0 ? brl(F.calc) : '—') +
+      linha('Proventos', brl(m.proventos)) + linha('Aportes em ativos', brl(m.aportes)) +
+      (m.reserva ? linha('Reserva', sinal(m.reserva)) : '') + (m.bruna ? linha('Bruna', sinal(m.bruna)) : '') +
+      linha('Receitas', brl(r.rec), 'pos') + linha('Despesas', brl(r.desp), 'neg') + linha('Saldo do mês', r.rec || r.desp ? sinal(r.saldo) : '—', cls(r.saldo)) +
+      linha('Orçamento', !lim ? 'sem limites' : lim.nPassou ? lim.nPassou + (lim.nPassou === 1 ? ' categoria acima' : ' categorias acima') : 'dentro dos limites', lim && lim.nPassou ? 'neg' : '') + '</div></div>' +
+      '<div class="fld"><label>Observação do fechamento</label>' + chipsHtml(BLOCOS, F.bloco, 'fBloco') +
+      '<textarea class="inp" data-f="texto" maxlength="300" placeholder="Opcional. Ex.: Compra do ar condicionado" style="margin-top:8px">' + esc(F.texto || '') + '</textarea></div>' +
+      '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Fechando…' : 'Fechar ' + esc(nome)) + '</button>';
+  } else {
+    const m = mesP(F.mes);
+    h += 'Fechamento de ' + esc(ymLabel(F.mes)) + '</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div>' +
+      '<div class="valor i"><small>Patrimônio no fim do mês</small><input id="fValor" data-f="valor" inputmode="numeric" autocomplete="off" value="' + esc(brl(F.cents / 100)) + '"></div>' +
+      '<div class="calc" style="display:block;font-weight:500">' +
+      '<div class="olinha"><span>Proventos</span><b>' + brl(m.proventos) + '</b></div><div class="olinha"><span>Aportes em ativos</span><b>' + brl(m.aportes) + '</b></div>' +
+      '<div class="olinha"><span>Aporte Bruna</span><b>' + brl(m.bruna) + '</b></div></div>' +
+      '<div class="sub" style="margin:-4px 2px 14px">Proventos e aportes vêm dos lançamentos e do Histórico; para mudar, edite o lançamento. Aqui você corrige só o patrimônio do fechamento, e o mês continua fechado.</div>' +
+      '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : 'Salvar fechamento') + '</button>';
+  }
+  document.getElementById('sheet').innerHTML = h;
+}
+
+/* ---------- Ligações com o resto do app ---------- */
+const _telaLancBase = telaLanc;
+telaLanc = function () { return oSeg() + (S.lsub === 'orc' ? telaOrc() : _telaLancBase()); };
+const _desenharFormOrc = desenharForm;
+desenharForm = function () { if (S.F && O_KINDS.indexOf(S.F.kind) >= 0) return oFormHtml(); _desenharFormOrc(); };
+// Aviso quando um lançamento faz a categoria passar do limite ou chegar a 80%
+const _toastOrc = toast;
+toast = function (msg, erro) {
+  const a = S.oAntes; S.oAntes = null;
+  if (a && !erro && S.dados) {
+    const L = oLimite(a.cat, a.ym), g = resumo(a.ym).cats[a.cat] || 0;
+    if (L > 0 && g > L && a.g <= L) msg += '. ' + a.cat + ' passou do limite de ' + MESES[+a.ym.slice(5, 7) - 1];
+    else if (L > 0 && g >= 0.8 * L && a.g < 0.8 * L) msg += '. ' + a.cat + ' chegou a ' + Math.round(g / L * 100) + '% do limite';
+  }
+  return _toastOrc(msg, erro);
+};
+const _salvarOrc = ACT.salvar, _excluirOrc = ACT.excluir;
+Object.assign(ACT, {
+  salvar: function () {
+    if (S.salvando || !S.F) return;
+    const F = S.F;
+    if (F.kind === 'ol') {
+      if (!(F.cents > 0)) return toast('Digite o limite. Para tirar o limite, use o botão de baixo.', true);
+      if (F.cents > 1e11) return toast('Limite alto demais.', true);
+      return executar('salvarLimite', [{ cat: F.cat, valor: F.cents / 100, desde: F.desde }], 'Limite salvo');
+    }
+    if (F.kind === 'os') {
+      const l = oSugestoes(S.mes).map(function (x) { return { cat: x.cat, valor: x.sug, desde: S.mes }; });
+      if (!l.length) return;
+      return executar('salvarLimites', [l], l.length + ' limites salvos');
+    }
+    if (F.kind === 'fc') {
+      if (!(F.cents > 0)) return toast('Digite o patrimônio do fim do mês.', true);
+      const texto = String(F.texto || '').trim();
+      return executar('fecharMes', [{ mes: F.mes, patrimonio: F.cents / 100, obs: texto ? { bloco: F.bloco, texto: texto, data: F.mes === S.dados.hoje.slice(0, 7) ? S.dados.hoje : fUltimoDia(F.mes) } : null }],
+        MESES[+F.mes.slice(5, 7) - 1].charAt(0).toUpperCase() + MESES[+F.mes.slice(5, 7) - 1].slice(1) + ' fechado ✓');
+    }
+    if (F.kind === 'of') {
+      if (!(F.cents > 0)) return toast('Digite o patrimônio do fim do mês.', true);
+      return executar('salvarFechamento', [{ mes: F.mes, patrimonio: F.cents / 100 }], 'Fechamento salvo');
+    }
+    if (F.kind === 'd' && F.cat) S.oAntes = { cat: F.cat, ym: F.comp, g: (resumo(F.comp).cats[F.cat] || 0) - (F.id ? (function () { const x = acharRef('d', F.id); const p = x && x.cat === F.cat ? parcelaNoMes(x, F.comp) : null; return p ? p.valor : 0; })() : 0) };
+    return _salvarOrc.apply(null, arguments);
+  },
+  excluir: function (el) {
+    if (S.F && S.F.kind === 'ol') {
+      if (S.salvando) return;
+      if (!el.classList.contains('armed')) { const t = el.textContent; el.classList.add('armed'); el.textContent = 'Toque de novo para confirmar'; setTimeout(function () { if (document.body.contains(el)) { el.classList.remove('armed'); el.textContent = t; } }, 3500); return; }
+      return executar('salvarLimite', [{ cat: S.F.cat, valor: 0, desde: S.F.desde }], 'Limite retirado');
+    }
+    return _excluirOrc.apply(null, arguments);
+  },
+  lsub: function (el) { S.lsub = el.dataset.v; render(); window.scrollTo(0, 0); },
+  oVer: function () { S.view = 'lanc'; S.lsub = 'orc'; render(); window.scrollTo(0, 0); },
+  oAbrir: function (el) {
+    const cat = el.dataset.cat, L = oLimite(cat, S.mes);
+    oAbrirSheet({ kind: 'ol', cat: cat, cents: Math.round(L * 100), desde: S.mes, temLimite: L > 0 });
+  },
+  oSug: function (el) { S.F.cents = +el.dataset.v; desenharForm(); },
+  oSugerir: function () { oAbrirSheet({ kind: 'os' }); },
+  oVerLanc: function () { const c = S.F.cat; fecharForm(); S.lsub = 'lista'; S.filtro = { tipo: 'd', cat: c, q: '' }; render(); window.scrollTo(0, 0); },
+  oNota: function () {
+    const hojeYM = S.dados.hoje.slice(0, 7);
+    abrirForm('o'); S.F.bloco = 'Orçamento';
+    S.F.data = S.mes === hojeYM ? S.dados.hoje : S.mes + '-' + pad(new Date(+S.mes.slice(0, 4), +S.mes.slice(5, 7), 0).getDate());
+    desenharForm();
+  },
+  fAbrir: function (el) {
+    const atual = S.fechAberto === undefined ? ((fMeses()[0] || {}).m || {}).mes : S.fechAberto;
+    S.fechAberto = atual === el.dataset.m ? null : el.dataset.m; render();
+  },
+  fTudo: function () { S.fechTudo = true; render(); },
+  fObs: function (el) {
+    const ym = el.dataset.m, hojeYM = S.dados.hoje.slice(0, 7), fb = S.obsFiltro || 'Todos';
+    abrirForm('o'); S.F.bloco = fb === 'Todos' ? 'Patrimônio Total' : fb;
+    S.F.data = ym === hojeYM ? S.dados.hoje : fUltimoDia(ym);
+    desenharForm();
+  },
+  fFechar: function (el) {
+    const ym = el.dataset.m, m = mesP(ym), fb = S.obsFiltro || 'Todos';
+    oAbrirSheet({ kind: 'fc', mes: ym, calc: m.patrimonio || 0, cents: Math.round((m.patrimonio || 0) * 100), bloco: fb === 'Todos' ? 'Patrimônio Total' : fb, texto: '' });
+  },
+  fUsarCalc: function () { S.F.cents = Math.round(S.F.calc * 100); desenharForm(); },
+  fBloco: function (el) { S.F.bloco = el.dataset.v; desenharForm(); },
+  fReabrir: function (el) {
+    if (S.salvando) return;
+    if (!el.classList.contains('armed')) { const t = el.textContent; el.classList.add('armed'); el.textContent = 'Toque de novo para reabrir'; setTimeout(function () { if (document.body.contains(el)) { el.classList.remove('armed'); el.textContent = t; } }, 3500); return; }
+    executar('reabrirMes', [el.dataset.m], 'Mês reaberto');
+  },
+  fEditar: function (el) { const m = mesP(el.dataset.m); oAbrirSheet({ kind: 'of', mes: el.dataset.m, cents: Math.round((m.patrimonio || 0) * 100) }); }
+});
 if (MODO === 'config') telaConexao(); else carregar(false);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
