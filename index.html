@@ -2188,8 +2188,8 @@ Object.assign(ACT, {
  * boletos no CPF chegam pelo Automate (SMS e notificações) e pelo
  * Gmail, e esperam aqui até você confirmar ou descartar.
  * ===================================================================== */
-const P_TIPOS = [['todas', 'Todas'], ['compra', 'Compras'], ['fatura', 'Faturas'], ['boleto', 'Boletos'], ['conferir', 'Conferir']];
-const P_ROTULO = { compra: 'Compra', fatura: 'Fatura', boleto: 'Boleto', conferir: 'Conferir' };
+const P_TIPOS = [['todas', 'Todas'], ['compra', 'Compras'], ['fatura', 'Faturas'], ['boleto', 'Boletos'], ['provento', 'Proventos'], ['conferir', 'Conferir']];
+const P_ROTULO = { compra: 'Compra', fatura: 'Fatura', boleto: 'Boleto', provento: 'Provento', conferir: 'Conferir' };
 function pDados() { return (S.dados && S.dados.pend) || { itens: [], cartoes: [], modoFatura: 'conferencia', fontes: [] }; }
 function pAbertas() { return pDados().itens.filter(function (x) { return x.status === 'Aberta'; }); }
 function pAchar(id) { return pDados().itens.filter(function (x) { return x.id === id; })[0]; }
@@ -2198,12 +2198,13 @@ function pCartao(it) {
   return cs.filter(function (c) { return it.final && String(c.finais || '').split(/[\s,;]+/).indexOf(it.final) >= 0; })[0] || cs[0] || null;
 }
 function pCorBanco(b) { return b === 'Nubank' ? (PALETA[5] || '#7a4fa0') : b === 'Bradesco' ? COR.des : COR.neutro; }
-function pIcone(it) { return it.tipo === 'fatura' ? '🧾' : it.tipo === 'boleto' ? '📄' : it.tipo === 'conferir' ? '❔' : (ICON_SUB[it.sub] || '💳'); }
+function pIcone(it) { return it.tipo === 'provento' ? '💸' : it.tipo === 'fatura' ? '🧾' : it.tipo === 'boleto' ? '📄' : it.tipo === 'conferir' ? '❔' : (ICON_SUB[it.sub] || '💳'); }
 function pHora(iso) { return iso ? dataBR(iso.slice(0, 10)).slice(0, 5) + (iso.length > 15 ? ' ' + iso.slice(11, 16) : '') : ''; }
 function pTitulo(it) {
   if (it.tipo === 'fatura') return 'Fatura ' + (it.banco || '') + ' fechada';
   if (it.tipo === 'boleto') return 'Boleto ' + (it.emissor || 'novo');
   if (it.tipo === 'conferir') return 'Aviso do ' + (it.banco || 'banco') + ' para conferir';
+  if (it.tipo === 'provento') return 'Provento' + (it.ativo ? ' de ' + it.ativo : ' recebido');
   return it.estab || 'Compra no cartão';
 }
 function pDetalhe(it) {
@@ -2239,8 +2240,8 @@ function pBanner() {
   const ab = pAbertas();
   if (!ab.length) return '';
   const cont = {}; ab.forEach(function (x) { cont[x.tipo] = (cont[x.tipo] || 0) + 1; });
-  const partes = ['compra', 'fatura', 'boleto', 'conferir'].filter(function (t) { return cont[t]; }).map(function (t) {
-    const n = cont[t]; return n + ' ' + { compra: n > 1 ? 'compras' : 'compra', fatura: n > 1 ? 'faturas' : 'fatura', boleto: n > 1 ? 'boletos' : 'boleto', conferir: 'para conferir' }[t];
+  const partes = ['compra', 'fatura', 'boleto', 'provento', 'conferir'].filter(function (t) { return cont[t]; }).map(function (t) {
+    const n = cont[t]; return n + ' ' + { compra: n > 1 ? 'compras' : 'compra', fatura: n > 1 ? 'faturas' : 'fatura', boleto: n > 1 ? 'boletos' : 'boleto', provento: n > 1 ? 'proventos' : 'provento', conferir: 'para conferir' }[t];
   });
   return '<button class="pend-ban" data-act="nav" data-v="pend"><span class="pb-ic">' + ab.length + '</span><span class="pb-tx"><b>' +
     (ab.length > 1 ? ab.length + ' pendências de lançamento' : '1 pendência de lançamento') + '</b><small>' + esc(partes.join(' · ')) + '</small></span><span class="pb-ch">›</span></button>';
@@ -2274,7 +2275,7 @@ function telaPend() {
         '<span class="vl">' + (x.valor ? brl(x.valor) : '') + '<small>' + (dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : 'em ' + dias + ' dias') + '</small></span></div>';
     }).join('') + '</section>';
   }
-  h += '<div class="nota">Chegam pelo Automate (SMS e notificações do Bradesco e do Nubank) e pelo Gmail (faturas e boletos do Nubank). O mesmo aviso que chega por SMS e pelo app vira uma pendência só.' +
+  h += '<div class="nota">Chegam pelo Automate (SMS e notificações do Bradesco e do Nubank, inclusive proventos recebidos no Nubank) e pelo Gmail (faturas e boletos do Nubank). O mesmo aviso que chega por SMS e pelo app vira uma pendência só.' +
     (P.fontes && P.fontes.length ? '<br>Último recebimento: ' + esc(P.fontes.map(function (x) { return x.nome + ' ' + pHora(x.ultimo); }).join(' · ')) : '') + '</div>';
   return h;
 }
@@ -2349,6 +2350,15 @@ function pAbrirDespesa(it, valorForcado, descForcada) {
   desenharForm();
 }
 
+// Provento: abre o lançamento de investimento (Patrimônio) já preenchido; não vira despesa nem receita
+function pAbrirProvento(it) {
+  abrirForm('i');
+  const F = S.F;
+  F.pend = it.id; F.tipo = 'Provento'; F.ativo = it.ativo || ''; F.classe = it.classe || 'FII';
+  F.cents = Math.round((it.valor || 0) * 100); F.data = it.data || S.dados.hoje;
+  desenharForm();
+}
+
 const _desenharFormBase = desenharForm;
 desenharForm = function () {
   if (S.F && S.F.kind === 'pf') return pFormFatura();
@@ -2358,17 +2368,18 @@ desenharForm = function () {
   const it = pAchar(S.F.pend), sh = document.getElementById('sheet');
   if (!it) return;
   let topo = pTextoRecebido(it);
+  if (it.tipo === 'provento') topo += '<div class="paprende">' + (it.ativo ? 'Entra como provento de ' + esc(it.ativo) + ' no Patrimônio.' : 'O aviso não disse de qual ativo é: escolha o ativo abaixo.') + ' Não vira despesa nem receita.</div>';
   if (it.tipo === 'boleto' && (!it.valor || !it.venc)) topo += '<div class="pavisa">O aviso não trouxe ' + (!it.valor && !it.venc ? 'o valor nem o vencimento' : !it.valor ? 'o valor' : 'o vencimento') + '. Preencha abaixo; a data é o vencimento.</div>';
   if (it.repetidos) topo += '<div class="paprende">O banco mandou este aviso ' + (it.repetidos + 1) + ' vezes e eu juntei numa pendência só. <button class="link" data-act="pSeparar">Eram compras diferentes? Separar</button></div>';
   if (S.F.aprendeu) topo += '<div class="paprende">Categoria e quem preenchidos como na última vez em “' + esc(S.F.desc) + '”.</div>';
-  const titulo = S.F.diferenca ? 'Lançar diferença' : it.tipo === 'boleto' ? 'Confirmar boleto' : it.tipo === 'conferir' ? 'Lançar aviso' : it.tipo === 'fatura' ? 'Lançar fatura' : 'Confirmar compra';
+  const titulo = it.tipo === 'provento' ? 'Confirmar provento' : S.F.diferenca ? 'Lançar diferença' : it.tipo === 'boleto' ? 'Confirmar boleto' : it.tipo === 'conferir' ? 'Lançar aviso' : it.tipo === 'fatura' ? 'Lançar fatura' : 'Confirmar compra';
   // Ajusta o formulário padrão de despesa: sem a troca de tipo, com o texto recebido no topo e o botão de descartar no fim
   sh.innerHTML = sh.innerHTML
     .replace(/<div class="seg">[\s\S]*?<\/div>/, '')
     .replace(/<h3>[^<]*<\/h3>/, '<h3>' + titulo + '</h3>')
     .replace(/(<div class="sheet-h">[\s\S]*?<\/button><\/div>)/, function (m) { return m + topo; })
     .replace(/(<button class="btn pri" data-act="salvar"[^>]*>)[^<]*(<\/button>)/, function (m, a, b) {
-      return a + (S.salvando ? 'Salvando…' : 'Confirmar e lançar') + b + (S.F.diferenca ? '' : '<button class="btn del" data-act="pDescartar">Descartar pendência</button>');
+      return a + (S.salvando ? 'Salvando…' : it.tipo === 'provento' ? 'Lançar no Patrimônio' : 'Confirmar e lançar') + b + (S.F.diferenca ? '' : '<button class="btn del" data-act="pDescartar">Descartar pendência</button>');
     });
 };
 
@@ -2387,6 +2398,12 @@ Object.assign(ACT, {
       if (dia && !(+dia >= 1 && +dia <= 31)) return toast('O dia de fechamento vai de 1 a 31.', true);
       return pExecutar('pendSalvarCartao', [{ id: F.id, nome: F.nome.trim(), finais: fin.join(', '), fecha: dia ? +dia : '', forma: F.forma }], 'Cartão salvo');
     }
+    if (F.pend && F.kind === 'i') {
+      const p = payloadForm(), erro = validarForm(p);
+      if (erro) return toast(erro, true);
+      if (p.tipo !== 'Provento') return toast('Este aviso é de provento: deixe a movimentação como Provento.', true);
+      return pExecutar('pendConfirmarProvento', [F.pend, p], 'Provento lançado ✓');
+    }
     if (F.pend) {
       const p = payloadForm(), erro = validarForm(p);
       if (erro) return toast(erro, true);
@@ -2398,6 +2415,7 @@ Object.assign(ACT, {
   pFiltro: function (el) { S.pfiltro = el.dataset.v; render(); },
   pAbrir: function (el) {
     const it = pAchar(el.dataset.id); if (!it) return;
+    if (it.tipo === 'provento') return pAbrirProvento(it);
     if (it.tipo === 'fatura' && pDados().modoFatura === 'conferencia') {
       S.F = { kind: 'pf', pend: it.id, obs: '' }; pFormFatura(); return pAbrirSheet();
     }
