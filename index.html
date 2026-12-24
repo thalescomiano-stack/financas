@@ -2203,7 +2203,10 @@ function pHora(iso) { return iso ? dataBR(iso.slice(0, 10)).slice(0, 5) + (iso.l
 function pTitulo(it) {
   if (it.tipo === 'fatura') return 'Fatura ' + (it.banco || '') + ' fechada';
   if (it.tipo === 'boleto') return 'Boleto ' + (it.emissor || 'novo');
-  if (it.tipo === 'conferir') return 'Aviso do ' + (it.banco || 'banco') + ' para conferir';
+  if (it.tipo === 'conferir') { // mostra o começo do próprio aviso, para você decidir rápido
+    const ts = it.textos || (it.texto ? [it.texto] : []), tx = String(ts[ts.length - 1] || '').trim();
+    return tx ? (tx.length > 64 ? tx.slice(0, 61) + '…' : tx) : 'Aviso do ' + (it.banco || 'banco') + ' para conferir';
+  }
   if (it.tipo === 'provento') return 'Provento' + (it.ativo ? ' de ' + it.ativo : ' recebido');
   return it.estab || 'Compra no cartão';
 }
@@ -2264,7 +2267,8 @@ function telaPend() {
     return '<button class="chip' + (f === t[0] ? ' on' : '') + '" data-act="pFiltro" data-v="' + t[0] + '">' + t[1] + (n ? ' · ' + n : '') + '</button>';
   }).join('') + '</div>';
   h += '<section class="card"><h2>Para confirmar <small>toque para lançar</small></h2>' +
-    (lista.length ? lista.map(pItem).join('') : '<div class="vazio"><span class="big">✅</span>Nada pendente por aqui.</div>') + '</section>';
+    (lista.length ? lista.map(pItem).join('') : '<div class="vazio"><span class="big">✅</span>Nada pendente por aqui.</div>') +
+    (f === 'conferir' && lista.length > 1 ? '<button class="btn del" data-act="pDescartarVarios" style="margin-top:10px"' + (S.salvando ? ' disabled' : '') + '>Descartar os ' + lista.length + ' avisos para conferir</button>' : '') + '</section>';
   // Vencimentos de faturas e boletos já conferidos
   const venc = P.itens.filter(function (x) { return x.status === 'Confirmada' && x.venc && x.venc >= S.dados.hoje && (x.tipo === 'fatura' || x.tipo === 'boleto'); })
     .sort(function (a, b) { return a.venc.localeCompare(b.venc); });
@@ -2275,7 +2279,7 @@ function telaPend() {
         '<span class="vl">' + (x.valor ? brl(x.valor) : '') + '<small>' + (dias === 0 ? 'hoje' : dias === 1 ? 'amanhã' : 'em ' + dias + ' dias') + '</small></span></div>';
     }).join('') + '</section>';
   }
-  h += '<div class="nota">Chegam pelo Automate (SMS e notificações do Bradesco e do Nubank, inclusive proventos recebidos no Nubank) e pelo Gmail (faturas e boletos do Nubank). O mesmo aviso que chega por SMS e pelo app vira uma pendência só.' +
+  h += '<div class="nota">Chegam pelo Automate (qualquer SMS ou notificação com R$, de qualquer app, e os proventos do Nubank) e pelo Gmail (faturas e boletos do Nubank). Compras do Bradesco e do Nubank já vêm separadas; o resto fica em Conferir. O mesmo aviso que chega por SMS e pelo app vira uma pendência só.' +
     (P.fontes && P.fontes.length ? '<br>Último recebimento: ' + esc(P.fontes.map(function (x) { return x.nome + ' ' + pHora(x.ultimo); }).join(' · ')) : '') + '</div>';
   return h;
 }
@@ -2434,6 +2438,17 @@ Object.assign(ACT, {
       return;
     }
     pExecutar('pendDescartar', [S.F.pend], 'Pendência descartada');
+  },
+  pDescartarVarios: function (el) { // só os avisos "para conferir" que estão na tela
+    if (S.salvando) return;
+    const ids = pAbertas().filter(function (x) { return x.tipo === 'conferir'; }).map(function (x) { return x.id; });
+    if (!ids.length) return;
+    if (!el.classList.contains('armed')) {
+      const txt = el.textContent; el.classList.add('armed'); el.textContent = 'Toque de novo para descartar os ' + ids.length;
+      setTimeout(function () { if (document.body.contains(el)) { el.classList.remove('armed'); el.textContent = txt; } }, 3500);
+      return;
+    }
+    pExecutar('pendDescartarVarias', [ids], ids.length + ' avisos descartados');
   },
   pModo: function (el) {
     if (el.dataset.v === pDados().modoFatura) return;
