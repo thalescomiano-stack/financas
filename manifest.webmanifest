@@ -1,7 +1,7 @@
 {
-  "name": "Finanças",
-  "short_name": "Finanças",
-  "description": "Controle financeiro pessoal: despesas, receitas, patrimônio e carro.",
+  "name": "Central da Casa",
+  "short_name": "Central da Casa",
+  "description": "Central da casa: despesas, receitas, patrimônio, carro, cachorros e lembretes.",
   "lang": "pt-BR",
   "id": "./",
   "start_url": "./",
