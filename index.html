@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e9edf0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101315" media="(prefers-color-scheme: dark)">
-<title>Finanças</title>
+<title>Central da Casa</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Finanças">
+<meta name="apple-mobile-web-app-title" content="Central da Casa">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
@@ -338,6 +338,31 @@ textarea.inp{resize:vertical;min-height:58px}
 .fban-t .tx small{display:block;color:var(--muted);font-size:12.5px}
 .fmes .tx b .ctag{margin-left:6px;text-transform:none;vertical-align:1px}
 .fdet .btn.del{margin-top:8px;padding:11px;font-size:14px}
+/* Lembretes */
+.lkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 12px}
+.lkpi{background:var(--card);border-radius:16px;padding:12px 10px;box-shadow:var(--shadow);text-align:center;border:1px solid transparent}
+.lkpi b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.lkpi small{display:block;color:var(--muted);font-size:11.5px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
+.lkpi.late{border-color:color-mix(in srgb,var(--red) 45%,transparent)}.lkpi.late b{color:var(--red)}
+.lkpi.soon b{color:var(--amber)}.lkpi.ok b{color:var(--green)}
+.lag{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card2);border-radius:14px;padding:10px 12px;margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+.lag b{color:var(--text)}.lag .lag-ic{font-size:18px}.lag.off{border:1px dashed var(--line);background:transparent}
+.lgrp{font-size:12.5px;font-weight:750;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:16px 4px 6px;display:flex;justify-content:space-between}
+.lgrp.late{color:var(--red)}
+.item .vl .lorig{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:4px}
+.lcal{font-size:12px;margin-left:4px;opacity:.8}
+.seg.seg2{grid-template-columns:1fr 1fr}
+.lnext{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card2);border-radius:16px;padding:14px;margin:0 0 14px}
+.lnext small{display:block;color:var(--muted);font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.lnext b{display:block;font-size:20px;margin-top:2px}
+.lnext .btn{width:auto;margin:0;padding:11px 16px;font-size:14px}
+.lprox{font-size:13.5px;color:var(--muted);margin:8px 2px 0}.lprox b{color:var(--text)}
+.lbox{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+.lbox>label{margin-bottom:9px}
+.lbox .fld:last-child{margin-bottom:0}
+.lhist{font-size:13.5px;color:var(--muted);padding:7px 2px;border-bottom:1px solid var(--line)}.lhist:last-child{border-bottom:0}
+.lstep{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lstep .step{margin:0}
 </style>
 </head>
 <body>
@@ -345,7 +370,7 @@ textarea.inp{resize:vertical;min-height:58px}
   <div id="demo"></div>
   <header class="top">
     <button class="hbtn" id="homeBtn" data-act="nav" data-v="inicio" aria-label="Início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
-    <h1 id="titulo">Finanças</h1>
+    <h1 id="titulo">Central da Casa</h1>
     <div class="mes" id="mesBox">
       <button data-act="mes" data-d="-1" aria-label="Mês anterior">‹</button>
       <span id="mesLbl"></span>
@@ -582,12 +607,12 @@ function render() {
   if (!S.dados) return;
   lerCores();
   document.getElementById('mesLbl').textContent = ymLabel(S.mes);
-  document.getElementById('mesBox').style.visibility = (S.view === 'mais' || S.view === 'carro' || S.view === 'pend' || S.view === 'viagens' || S.view === 'cachorros') ? 'hidden' : 'visible';
+  document.getElementById('mesBox').style.visibility = (S.view === 'mais' || S.view === 'carro' || S.view === 'pend' || S.view === 'viagens' || S.view === 'cachorros' || S.view === 'lembretes') ? 'hidden' : 'visible';
   document.getElementById('cfgBtn').classList.toggle('on', S.view === 'mais');
   document.querySelectorAll('.nav-in [data-act="nav"]').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
-  const titulos = { inicio: 'Olá 👋', lanc: 'Lançamentos', patri: 'Patrimônio', carro: 'Carro', mais: 'Ajustes', pend: 'Pendências', viagens: 'Viagens', cachorros: 'Cachorros' };
+  const titulos = { inicio: 'Olá 👋', lanc: 'Lançamentos', patri: 'Patrimônio', carro: 'Carro', mais: 'Ajustes', pend: 'Pendências', viagens: 'Viagens', cachorros: 'Cachorros', lembretes: 'Lembretes' };
   document.getElementById('titulo').textContent = titulos[S.view];
-  const html = S.view === 'inicio' ? telaInicio() : S.view === 'lanc' ? telaLanc() : S.view === 'patri' ? telaPatri() : S.view === 'carro' ? telaCarro() : S.view === 'pend' ? telaPend() : S.view === 'viagens' ? telaViagens() : S.view === 'cachorros' ? telaCaes() : telaMais();
+  const html = S.view === 'inicio' ? telaInicio() : S.view === 'lanc' ? telaLanc() : S.view === 'patri' ? telaPatri() : S.view === 'carro' ? telaCarro() : S.view === 'pend' ? telaPend() : S.view === 'viagens' ? telaViagens() : S.view === 'cachorros' ? telaCaes() : S.view === 'lembretes' ? telaLemb() : telaMais();
   const v = document.getElementById('view');
   v.innerHTML = '<div class="fade">' + html + '</div>';
 }
@@ -602,7 +627,7 @@ function telaInicio() {
     '<div class="pill"><span class="ic">↓</span><div><small>Despesas</small><b>' + brl(r.desp) + '</b></div></div></div>' +
     '<div class="meter"><i style="width:' + (uso * 100) + '%"></i></div>' +
     '<div class="meter-lbl">' + (r.rec > 0 ? 'Despesas usaram ' + pct(r.desp / r.rec) + ' da receita do mês' : 'Nenhuma receita lançada neste mês') + '</div></section>';
-  h += fBannerInicio() + oCardInicio();
+  h += fBannerInicio() + oCardInicio() + lCardInicio();
 
   // Para onde foi o dinheiro
   h += '<section class="card"><h2>Para onde foi o dinheiro <small>' + cats.length + ' categorias</small></h2>';
@@ -1661,7 +1686,7 @@ function apiRemota(fn, args, cx) {
 }
 function telaConexao(erro) {
   document.getElementById('mesBox').style.visibility = 'hidden';
-  document.getElementById('titulo').textContent = 'Finanças';
+  document.getElementById('titulo').textContent = 'Central da Casa';
   const c = CONEXAO || {};
   document.getElementById('view').innerHTML = '<section class="card fade"><h2>Conectar à sua planilha</h2>' +
     '<div class="sub" style="margin:0 0 14px">Cole o link do App da Web (termina em /exec) e a chave que a função configurarApp mostrou no Apps Script. Os dois ficam guardados só neste aparelho.</div>' +
@@ -2459,6 +2484,392 @@ Object.assign(ACT, {
     S.F = { kind: 'pc', id: c.id, nome: c.nome, finais: c.finais || '', fecha: c.fecha || '', forma: c.forma || '', nova: null };
     pFormCartao(); pAbrirSheet();
   }
+});
+
+/* =====================================================================
+ * Lembretes: quadro com o que precisa ser feito de novo (filtro de água,
+ * dedetização, exames...). Junta também os lembretes do Carro (trocas e
+ * documentos com vencimento) e dos Cachorros (vacinas, vermífugo, banho),
+ * sem duplicar nada: esses continuam sendo editados nas abas deles.
+ * Cada lembrete pode ir para o Google Agenda, numa agenda separada que o
+ * próprio app cria (as outras agendas da conta não são mexidas).
+ * ===================================================================== */
+const L_CATS = ['Casa', 'Saúde', 'Documentos', 'Assinaturas', 'Outros'];
+const L_ICON = { 'Casa': '🏠', 'Saúde': '🩺', 'Documentos': '📄', 'Assinaturas': '🔁', 'Outros': '📌' };
+const L_UN = [['d', 'dias'], ['m', 'meses'], ['a', 'anos']];
+const L_ANTES = [[0, 'No dia'], [1, '1 dia'], [3, '3 dias'], [7, '7 dias'], [15, '15 dias'], [30, '30 dias']];
+const L_HORAS = [7, 8, 9, 12, 18, 20];
+const L_GRUPOS = [['atr', 'Atrasados'], ['prox', 'Nos próximos 30 dias'], ['dep', 'Mais adiante'], ['sem', 'Sem data']];
+const L_KINDS = { lr: 1, lf: 1 };
+// categoria do lembrete a partir da categoria da despesa
+const L_DA_DESPESA = { 'Moradia': 'Casa', 'Saúde': 'Saúde', 'Educação': 'Outros', 'Compras': 'Casa' };
+
+function lDados() {
+  const x = (S.dados && S.dados.lembretes) || {};
+  return { itens: x.itens || [], agenda: Object.assign({ ligada: false, hora: 9, antes: 7, carro: true, caes: true, nome: 'Lembretes da Central da Casa', sinc: '', erro: '' }, x.agenda || {}) };
+}
+function lIso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function lSomar(iso, n, un) {
+  const d = cParse(iso);
+  if (un === 'd') { d.setDate(d.getDate() + n); return lIso(d); }
+  return lIso(cAddM(d, un === 'a' ? n * 12 : n));
+}
+function lUnTxt(n, un) { n = +n || 0; return n + ' ' + (un === 'd' ? (n === 1 ? 'dia' : 'dias') : un === 'a' ? (n === 1 ? 'ano' : 'anos') : (n === 1 ? 'mês' : 'meses')); }
+function lRepete(l) { return +l.cada > 0; }
+function lProx(l) {
+  if (l.concluido) return '';
+  if (!lRepete(l)) return l.fixa || '';
+  return l.ultima ? lSomar(l.ultima, +l.cada, l.un || 'm') : (l.fixa || '');
+}
+function lIntervalo(l) { return lRepete(l) ? 'a cada ' + lUnTxt(l.cada, l.un) : 'uma vez'; }
+function lDias(iso) { return Math.round((cParse(iso) - cParse(S.dados.hoje)) / 864e5); }
+/* Situação de uma data: grupo do quadro, cor, texto e quanto do intervalo já passou */
+function lSt(prox, antes, desde) {
+  if (!prox) return { g: 'sem', cls: 'mut', txt: 'Sem data', d: 1e9, pct: 0 };
+  const d = lDias(prox), a = antes == null ? 7 : +antes;
+  let pct = 0;
+  if (desde) { const tot = Math.max(1, (cParse(prox) - cParse(desde)) / 864e5); pct = Math.min(100, Math.max(0, (tot - d) / tot * 100)); }
+  else pct = d <= 0 ? 100 : 0;
+  if (d < 0) return { g: 'atr', cls: 'late', txt: 'Atrasado ' + cDias(d), d: d, pct: 100 };
+  if (d === 0) return { g: 'prox', cls: 'soon', txt: 'Hoje', d: 0, pct: 100 };
+  if (d <= 30) return { g: 'prox', cls: d <= Math.max(a, 3) ? 'soon' : 'ok', txt: 'Em ' + cDias(d), d: d, pct: pct };
+  return { g: 'dep', cls: 'ok', txt: d <= 60 ? 'Em ' + cDias(d) : dataBR(prox), d: d, pct: pct };
+}
+function lCaoAtivo() { return typeof kDados === 'function' ? kDados() : { caes: [], registros: [] }; }
+
+/* Todos os lembretes num formato só: os do app, os do carro e os dos cachorros */
+function lTudo() {
+  const D = lDados(), out = [];
+  D.itens.forEach(function (l) {
+    if (l.concluido && !S.lconc) return;
+    const p = lProx(l), st = l.concluido ? { g: 'sem', cls: 'ok', txt: 'Concluído', d: 2e9, pct: 100 } : lSt(p, l.antes, lRepete(l) ? l.ultima : '');
+    const sub = l.concluido ? 'Feito em ' + dataBR(l.concluido)
+      : [lRepete(l) ? (l.ultima ? 'Feito em ' + dataBR(l.ultima) : 'Ainda não feito') : 'Data marcada', lIntervalo(l), p ? 'próxima ' + dataBR(p) : ''].filter(Boolean).join(' · ');
+    out.push({ f: 'app', tit: l.titulo, ic: L_ICON[l.cat] || '📌', cor: COR.nota, sub: sub, st: st, ag: !!(l.agenda && D.agenda.ligada), act: 'data-act="lAbrir" data-id="' + esc(l.id) + '"' });
+  });
+  // Carro: trocas e revisões (por tempo e por km) e documentos com vencimento
+  if (S.carro && S.carro.veiculos && S.carro.hoje) {
+    const vAnt = S.cvid, varios = S.carro.veiculos.length > 1;
+    S.carro.veiculos.forEach(function (v) {
+      S.cvid = v.id; // as funções do carro olham o veículo escolhido
+      const nome = varios ? (v.apelido || v.modelo || 'Carro') + ' · ' : '';
+      cLemb().forEach(function (l) {
+        const s = cLembSt(l, v), g = s.lvl === 3 ? 'atr' : s.lvl === 2 ? 'prox' : s.lvl === 0 ? 'dep' : 'sem';
+        out.push({ f: 'carro', tit: l.item, ic: cIcone(l.item), cor: COR.inv, sub: nome + s.ul, st: { g: g, cls: s.cls, txt: s.txt, d: s.o, pct: s.pct },
+          ag: !!(D.agenda.ligada && D.agenda.carro && l.meses > 0), act: 'data-act="lCarro" data-k="cl" data-v="' + esc(v.id) + '" data-id="' + esc(l.id) + '"' });
+      });
+      cDoVeic(S.carro.documentos).forEach(function (doc) {
+        if (!doc.vencimento || (cPag(doc.tipo) && doc.pago_em)) return;
+        const st = lSt(doc.vencimento, 15, '');
+        if (cPag(doc.tipo) && st.g === 'prox') st.txt = st.txt === 'Hoje' ? 'Vence hoje' : 'Vence ' + st.txt.toLowerCase();
+        out.push({ f: 'carro', tit: doc.tipo + (doc.ano ? ' ' + doc.ano : '') + (doc.parcela ? ' · ' + doc.parcela : ''), ic: ICON_DOC[doc.tipo] || '📄', cor: COR.inv,
+          sub: nome + (cPag(doc.tipo) ? 'Vence ' : 'Válido até ') + dataBR(doc.vencimento), st: st, ag: !!(D.agenda.ligada && D.agenda.carro),
+          act: 'data-act="lCarro" data-k="cd" data-v="' + esc(v.id) + '" data-id="' + esc(doc.id) + '"' });
+      });
+    });
+    S.cvid = vAnt;
+  }
+  // Cachorros: banho pelo intervalo de cada um, e a próxima data de vacinas, vermífugo, antipulgas e consultas
+  const K = lCaoAtivo();
+  (K.caes || []).forEach(function (c) {
+    const pb = typeof kProxBanho === 'function' ? kProxBanho(c) : '';
+    if (pb) {
+      const u = kUltimo(c, 'Banho');
+      out.push({ f: 'caes', tit: 'Banho: ' + c.nome, ic: '🛁', cor: PALETA[2] || COR.rec, sub: 'Último em ' + dataBR(u.data) + ' · a cada ' + lUnTxt(+c.banho_dias || 15, 'd'),
+        st: lSt(pb, 2, u.data), ag: !!(D.agenda.ligada && D.agenda.caes), act: 'data-act="lBanho" data-id="' + esc(c.id) + '"' });
+    }
+    const vistos = {};
+    (K.registros || []).filter(function (r) { return r.cao_id === c.id; }).sort(function (a, b) { return (b.data || '').localeCompare(a.data || ''); }).forEach(function (r) {
+      if (r.tipo === 'Banho') return;
+      const k = r.tipo + '|' + (r.descricao || '').toLowerCase();
+      if (vistos[k]) return; vistos[k] = 1;
+      if (!r.proxima) return;
+      out.push({ f: 'caes', tit: r.tipo + (r.descricao ? ' ' + r.descricao : '') + ': ' + c.nome, ic: (typeof K_ICON !== 'undefined' && K_ICON[r.tipo]) || '🐾', cor: PALETA[2] || COR.rec,
+        sub: 'Último em ' + dataBR(r.data) + ' · próxima ' + dataBR(r.proxima), st: lSt(r.proxima, 7, r.data), ag: !!(D.agenda.ligada && D.agenda.caes),
+        act: 'data-act="kAbrir" data-k="kr" data-id="' + esc(r.id) + '"' });
+    });
+  });
+  return out.sort(function (a, b) { return a.st.d - b.st.d; });
+}
+const L_ORIGEM = { app: '', carro: 'Carro', caes: 'Cachorros' };
+function lLinha(x, origem) {
+  return '<button class="item" ' + x.act + '>' + bolha(x.ic, x.cor) +
+    '<span class="tx"><b>' + esc(x.tit) + (x.ag ? '<span class="lcal" title="No Google Agenda">📅</span>' : '') + '</b><small>' + esc(x.sub) + '</small>' +
+    '<i class="cbar"><u class="' + x.st.cls + '" style="width:' + (x.st.pct || 0).toFixed(0) + '%"></u></i></span>' +
+    '<span class="vl">' + cTag(x.st.cls, x.st.txt) + (origem && L_ORIGEM[x.f] ? '<small class="lorig">' + L_ORIGEM[x.f] + '</small>' : '') + '</span></button>';
+}
+function lPrecisaCarro() { return !S.carro && !S.carroCarregando && !S.carroErro && typeof carregarCarro === 'function'; }
+function lAgendaLinha() {
+  const A = lDados().agenda;
+  if (A.ligada && A.erro) return '<button class="lag off" data-act="lAgIr"><span class="lag-ic">⚠️</span><span>' + esc(A.erro) + ' <b>Ver em Ajustes</b></span></button>';
+  if (!A.ligada) return '<button class="lag off" data-act="lAgIr"><span class="lag-ic">📅</span><span>Quer os avisos no celular? <b>Ligar o Google Agenda</b></span></button>';
+  return '<button class="lag" data-act="lAgIr"><span class="lag-ic">📅</span><span><b>Google Agenda ligado</b> · aviso às ' + A.hora + 'h' +
+    (A.sinc ? ' · atualizado ' + esc(dataLabel(A.sinc.slice(0, 10)).toLowerCase()) + ' às ' + esc(A.sinc.slice(11, 16)) : '') + '</span></button>';
+}
+
+/* Tela do quadro */
+function telaLemb() {
+  if (lPrecisaCarro()) carregarCarro(false);
+  const f = S.lfiltro || 'todos', todos = lTudo();
+  const L = todos.filter(function (x) { return f === 'todos' || x.f === f; });
+  const n = { atr: 0, prox: 0, dep: 0 };
+  L.forEach(function (x) { if (n[x.st.g] != null && x.st.txt !== 'Concluído') n[x.st.g]++; });
+  let h = '<div class="lkpis"><div class="lkpi late"><b>' + n.atr + '</b><small>Atrasados</small></div><div class="lkpi soon"><b>' + n.prox + '</b><small>Em 30 dias</small></div><div class="lkpi ok"><b>' + n.dep + '</b><small>Em dia</small></div></div>' +
+    lAgendaLinha() +
+    chipsHtml([['todos', 'Todos'], ['app', 'Casa e outros'], ['carro', 'Carro'], ['caes', 'Cachorros']], f, 'lFiltro').replace('<div class="chips">', '<div class="chips sm scroll">') +
+    '<div class="cacoes" style="grid-template-columns:1fr;margin-top:4px"><button class="btn sec" data-act="lNovo">+ Novo lembrete</button></div>';
+  if (!L.length) {
+    h += '<section class="card"><div class="vazio"><span class="big">🔔</span>' + (f === 'app' || f === 'todos' ? 'Nenhum lembrete ainda.<br>Crie um aqui ou marque “Fazer de novo” ao lançar uma despesa.' : 'Nada por aqui.') + '</div></section>';
+  }
+  L_GRUPOS.forEach(function (g) {
+    const it = L.filter(function (x) { return x.st.g === g[0]; });
+    if (!it.length) return;
+    h += '<div class="lgrp' + (g[0] === 'atr' ? ' late' : '') + '"><span>' + g[1] + '</span><span>' + it.length + '</span></div><section class="card" style="margin-top:0;padding:8px 14px">' +
+      it.map(function (x) { return lLinha(x, f === 'todos'); }).join('') + '</section>';
+  });
+  if (S.carroCarregando && !S.carro && (f === 'todos' || f === 'carro')) h += '<div class="nota">Buscando os lembretes do carro…</div>';
+  const conc = lDados().itens.filter(function (l) { return l.concluido; }).length;
+  if (conc && (f === 'todos' || f === 'app')) h += '<div class="nota"><button class="link" data-act="lConc">' + (S.lconc ? 'Esconder concluídos' : 'Mostrar ' + conc + (conc === 1 ? ' concluído' : ' concluídos')) + '</button></div>';
+  h += '<div class="nota">Os lembretes do Carro e dos Cachorros aparecem aqui sozinhos e continuam sendo editados nas abas deles.</div>';
+  return h;
+}
+
+/* Card do Início: só o que está atrasado ou vence nos próximos 30 dias */
+function lCardInicio() {
+  if (lPrecisaCarro()) carregarCarro(false);
+  const L = lTudo().filter(function (x) { return x.st.txt !== 'Concluído'; });
+  if (!L.length) return '';
+  const urg = L.filter(function (x) { return x.st.g === 'atr' || x.st.g === 'prox'; });
+  const nAtr = urg.filter(function (x) { return x.st.g === 'atr'; }).length;
+  let h = '<section class="card"><h2>Lembretes <small>' + (nAtr ? nAtr + (nAtr === 1 ? ' atrasado' : ' atrasados') : urg.length ? urg.length + ' em 30 dias' : 'tudo em dia') + '</small>' +
+    '<button class="link" data-act="nav" data-v="lembretes">Ver quadro</button></h2>';
+  if (urg.length) h += urg.slice(0, 3).map(function (x) { return lLinha(x, true); }).join('') + (urg.length > 3 ? '<div class="sub" style="margin:8px 2px 0">e mais ' + (urg.length - 3) + ' no quadro</div>' : '');
+  else { const p = L.filter(function (x) { return x.st.g === 'dep'; })[0]; h += p ? lLinha(p, true) : '<div class="vazio">Nada vencendo.</div>'; }
+  return h + '</section>';
+}
+
+/* Formulário do lembrete (lr) e de "feito" (lf) */
+function lAchar(id) { return lDados().itens.filter(function (l) { return l.id === id; })[0]; }
+function lDespesa(id) { return id ? S.dados.despesas.filter(function (d) { return d.id === id; })[0] : null; }
+function lNovoForm(ref) {
+  const A = lDados().agenda;
+  const F = { kind: 'lr', id: '', titulo: '', cat: 'Casa', modo: 'rep', ultima: S.dados.hoje, cada: 6, un: 'm', fixa: '', antes: A.antes, agenda: !!A.ligada, obs: '', despesa_id: '', hist: [], concluido: '' };
+  if (ref) Object.assign(F, { id: ref.id, titulo: ref.titulo, cat: ref.cat || 'Outros', modo: lRepete(ref) ? 'rep' : 'uma', ultima: ref.ultima || '', cada: lRepete(ref) ? +ref.cada : 6, un: ref.un || 'm',
+    fixa: ref.fixa || '', antes: ref.antes == null ? A.antes : +ref.antes, agenda: !!ref.agenda, obs: ref.obs || '', despesa_id: ref.despesa_id || '', hist: ref.hist || [], concluido: ref.concluido || '' });
+  return F;
+}
+function lAbrirForm(ref) { S.F = lNovoForm(ref); lMostrar(); }
+function lMostrar() { desenharForm(); document.getElementById('ov').classList.add('on'); document.getElementById('sheet').classList.add('on'); }
+function lProxForm(F) { return F.modo === 'rep' ? (F.ultima && +F.cada > 0 ? lSomar(F.ultima, +F.cada, F.un) : '') : F.fixa; }
+function lProxTxt(F) {
+  const p = lProxForm(F);
+  if (!p) return F.modo === 'rep' ? 'Preencha quando foi feito e de quanto em quanto tempo.' : 'Escolha a data.';
+  const A = lDados().agenda;
+  return 'Próxima vez: <b>' + dataBR(p) + '</b>' + (F.agenda && A.ligada ? ' · no Google Agenda' + (+F.antes ? ', aviso ' + lUnTxt(F.antes, 'd') + ' antes' : ', aviso no dia') + ' às ' + A.hora + 'h' : '');
+}
+function lCadaHtml(n, un, actPasso, actUn) {
+  return '<div class="lstep"><div class="step"><button data-act="' + actPasso + '" data-d="-1">−</button><b>' + n + '</b><button data-act="' + actPasso + '" data-d="1">+</button></div>' +
+    chipsHtml(L_UN.map(function (u) { return [u[0], u[1]]; }), un, actUn).replace('<div class="chips">', '<div class="chips" style="margin:0">') + '</div>';
+}
+function lFormHtml() {
+  const F = S.F, A = lDados().agenda;
+  let h = '<div class="grab"></div><div class="sheet-h"><h3>' + (F.kind === 'lf' ? 'Feito: ' + esc(F.titulo) : F.id ? 'Lembrete' : 'Novo lembrete') + '</h3><button class="x" data-act="fechar" aria-label="Fechar">×</button></div>';
+  if (F.kind === 'lf') {
+    const conf = S.dados.config, subs = F.cat ? (conf.categorias[F.cat] || []) : [];
+    const l = lAchar(F.id) || {}, proxNova = lRepete(l) ? lSomar(F.data || S.dados.hoje, +l.cada, l.un) : '';
+    h += '<div class="fld"><label>Quando foi feito</label><input type="date" class="inp" data-f="data" value="' + esc(F.data) + '"></div>' +
+      '<div class="fld"><label>Lançar a despesa junto</label><div class="seg seg2"><button data-act="lLanc" data-v="0"' + (!F.lancar ? ' class="on"' : '') + '>Não</button><button data-act="lLanc" data-v="1"' + (F.lancar ? ' class="on"' : '') + '>Sim</button></div></div>';
+    if (F.lancar) {
+      h += '<div class="valor d"><small>Valor</small><input id="fValor" data-f="valor" inputmode="numeric" autocomplete="off" value="' + esc(brl(F.cents / 100)) + '"></div>' +
+        '<div class="fld"><label>Categoria</label>' + chipsHtml(Object.keys(conf.categorias).map(function (c) { return [c, (ICON_CAT[c] || '🧾') + ' ' + c]; }), F.cat, 'lCatD') + '</div>' +
+        (F.cat ? '<div class="fld"><label>Subcategoria</label>' + chipsHtml(subs.map(function (s) { return [s, (ICON_SUB[s] ? ICON_SUB[s] + ' ' : '') + s]; }), F.sub, 'lSubD') + '</div>' : '') +
+        '<div class="fld"><label>Quem</label>' + chipsHtml(conf.responsaveis, F.resp, 'lRespD') + '</div>' +
+        '<div class="fld"><label>Forma de pagamento</label>' + chipsHtml(conf.formas, F.forma, 'lFormaD') + '</div>';
+    }
+    h += '<div class="lprox">' + (proxNova ? 'O próximo fica para <b>' + dataBR(proxNova) + '</b>' + (l.agenda && A.ligada ? ' e o evento na agenda muda junto.' : '.') : 'Este lembrete era de uma vez só e vai para os concluídos.') + '</div>' +
+      '<div class="fld" style="margin-top:14px"><label>Observação</label><textarea class="inp" data-f="obs" maxlength="300" placeholder="Opcional. Ex.: troquei pelo refil da marca X">' + esc(F.obs) + '</textarea></div>' +
+      '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : 'Registrar') + '</button>';
+    return h;
+  }
+  if (F.id && !F.concluido) {
+    const p = lProxForm(F), st = lSt(p, F.antes, F.modo === 'rep' ? F.ultima : '');
+    h += '<div class="lnext"><div><small>Próxima vez</small><b>' + (p ? dataBR(p) : 'Sem data') + '</b>' + cTag(st.cls, st.txt).replace('class="ctag', 'style="margin:6px 0 0" class="ctag') + '</div><button class="btn pri" data-act="lFeito">✓ Feito</button></div>';
+  }
+  if (F.concluido) h += '<div class="lnext"><div><small>Concluído</small><b>' + dataBR(F.concluido) + '</b></div></div>';
+  h += '<div class="fld"><label>O que fazer</label><input class="inp" data-f="titulo" value="' + esc(F.titulo) + '" placeholder="Ex.: Trocar o filtro de água" maxlength="80" autocomplete="off"></div>' +
+    '<div class="fld"><label>Tipo</label>' + chipsHtml(L_CATS.map(function (c) { return [c, L_ICON[c] + ' ' + c]; }), F.cat, 'lCat') + '</div>' +
+    '<div class="fld"><label>Repetição</label><div class="seg seg2"><button data-act="lModo" data-v="rep"' + (F.modo === 'rep' ? ' class="on"' : '') + '>Repete</button><button data-act="lModo" data-v="uma"' + (F.modo === 'uma' ? ' class="on"' : '') + '>Uma vez</button></div></div>';
+  if (F.modo === 'rep') {
+    h += '<div class="fld"><label>Última vez que foi feito</label><input type="date" class="inp" data-f="ultima" value="' + esc(F.ultima) + '"></div>' +
+      '<div class="fld"><label>Fazer de novo a cada</label>' + lCadaHtml(F.cada, F.un, 'lPasso', 'lUn') + '</div>';
+  } else h += '<div class="fld"><label>Data</label><input type="date" class="inp" data-f="fixa" value="' + esc(F.fixa) + '"></div>';
+  h += '<div class="lprox" id="lProxTxt" style="margin:-4px 2px 14px">' + lProxTxt(F) + '</div>' +
+    '<div class="fld"><label>Avisar antes</label>' + chipsHtml(L_ANTES.map(function (a) { return [String(a[0]), a[1]]; }), String(F.antes), 'lAntes') + '</div>' +
+    '<div class="fld"><label>Google Agenda</label><div class="seg seg2"><button data-act="lAg" data-v="0"' + (!F.agenda ? ' class="on"' : '') + '>Não pôr</button><button data-act="lAg" data-v="1"' + (F.agenda ? ' class="on"' : '') + '>Pôr na agenda</button></div>' +
+    (F.agenda && !A.ligada ? '<div class="sub" style="margin:8px 2px 0">O Google Agenda está desligado. Ligue em Ajustes para este evento ser criado.</div>' : '') + '</div>';
+  const desp = lDespesa(F.despesa_id);
+  if (desp) h += '<div class="fld"><label>Despesa ligada</label><button class="item" data-act="lDespAbrir" data-id="' + esc(desp.id) + '">' + bolha(iconeDespesa(desp), corCat(desp.cat)) + '<span class="tx"><b>' + esc(desp.desc) + '</b><small>' + esc(dataBR(desp.data)) + '</small></span><span class="vl neg">-' + brl(desp.valor) + '</span></button></div>';
+  if (F.hist && F.hist.length) {
+    h += '<div class="fld"><label>Histórico</label>' + F.hist.slice().sort(function (a, b) { return (b.data || '').localeCompare(a.data || ''); }).slice(0, 8).map(function (x) {
+      const d = lDespesa(x.despesa_id);
+      return '<div class="lhist">' + esc(dataBR(x.data)) + (d ? ' · ' + brl(d.valor) + ' nas despesas' : '') + (x.obs ? ' · ' + esc(x.obs) : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  h += '<div class="fld"><label>Observação</label><textarea class="inp" data-f="obs" maxlength="300" placeholder="Opcional. Ex.: refil modelo X, comprar na loja Y">' + esc(F.obs) + '</textarea></div>' +
+    '<button class="btn pri" data-act="salvar"' + (S.salvando ? ' disabled' : '') + '>' + (S.salvando ? 'Salvando…' : F.id ? 'Salvar alterações' : 'Criar lembrete') + '</button>' +
+    (F.id ? '<button class="btn del" data-act="excluir">Excluir lembrete</button><div class="sub" style="margin:8px 2px 0;text-align:center">Excluir tira o lembrete' + (F.agenda ? ' e o evento da agenda' : '') + '. A despesa continua nos lançamentos.</div>' : '');
+  return h;
+}
+function lPayload() {
+  const F = S.F;
+  if (F.kind === 'lf') return { id: F.id, data: F.data, obs: String(F.obs || '').trim(), valor: F.lancar ? F.cents / 100 : 0,
+    despesa: F.lancar ? { desc: F.titulo, cat: F.cat, sub: F.sub, resp: F.resp, forma: F.forma } : null };
+  return { id: F.id, titulo: String(F.titulo || '').trim(), cat: F.cat, ultima: F.modo === 'rep' ? F.ultima : '', cada: F.modo === 'rep' ? Math.max(1, Math.round(+F.cada || 0)) : 0, un: F.un,
+    fixa: F.modo === 'uma' ? F.fixa : '', antes: +F.antes || 0, agenda: !!F.agenda, obs: String(F.obs || '').trim(), despesa_id: F.despesa_id };
+}
+function lValidar(p) {
+  if (S.F.kind === 'lf') { if (!p.data) return 'Escolha a data.'; if (p.despesa && !(p.valor > 0)) return 'Digite o valor da despesa.'; if (p.despesa && !p.despesa.cat) return 'Escolha a categoria.'; return ''; }
+  if (!p.titulo) return 'Escreva o que precisa ser feito.';
+  if (p.cada > 0 && !p.ultima) return 'Escolha quando foi feito pela última vez.';
+  if (!p.cada && !p.fixa) return 'Escolha a data.';
+  return '';
+}
+
+/* Bloco "Fazer de novo" no formulário de despesa */
+function lBlocoDespesa() {
+  const F = S.F, A = lDados().agenda;
+  const ligado = F.id ? lDados().itens.filter(function (l) { return l.despesa_id === F.id || (l.hist || []).some(function (x) { return x.despesa_id === F.id; }); })[0] : null;
+  if (ligado) {
+    const p = lProx(ligado);
+    return '<div class="fld lbox"><label>Lembrete</label><button class="item" style="padding:4px 0" data-act="lAbrir" data-id="' + esc(ligado.id) + '">' + bolha('🔔', COR.nota) +
+      '<span class="tx"><b>' + esc(ligado.titulo) + '</b><small>' + (p ? 'Próxima vez ' + dataBR(p) : 'Concluído') + '</small></span><span class="vl"><span class="link">Abrir</span></span></button></div>';
+  }
+  let h = '<div class="fld lbox"><label>🔔 Lembrete</label><div class="seg seg2"><button data-act="lDOn" data-v="0"' + (!F.l_on ? ' class="on"' : '') + '>Sem lembrete</button><button data-act="lDOn" data-v="1"' + (F.l_on ? ' class="on"' : '') + '>Fazer de novo</button></div>';
+  if (F.l_on) {
+    const p = F.data ? lSomar(F.data, +F.l_cada || 1, F.l_un) : '';
+    h += '<div class="fld" style="margin-top:12px"><label>Lembrete de</label><input class="inp" data-f="l_tit" value="' + esc(F.l_tit) + '" placeholder="' + esc(F.desc ? 'Trocar: ' + F.desc : 'Ex.: Trocar o filtro de água') + '" maxlength="80" autocomplete="off"></div>' +
+      '<div class="fld"><label>Fazer de novo a cada</label>' + lCadaHtml(F.l_cada, F.l_un, 'lDPasso', 'lDUn') + '</div>' +
+      '<div class="fld"><div class="seg seg2"><button data-act="lDAg" data-v="0"' + (!F.l_ag ? ' class="on"' : '') + '>Só no app</button><button data-act="lDAg" data-v="1"' + (F.l_ag ? ' class="on"' : '') + '>App e Google Agenda</button></div></div>' +
+      '<div class="lprox">Próxima vez: <b>' + (p ? dataBR(p) : '—') + '</b>' + (F.l_ag ? (A.ligada ? ', com aviso ' + (A.antes ? lUnTxt(A.antes, 'd') + ' antes' : 'no dia') + ' às ' + A.hora + 'h' : '. Ligue o Google Agenda em Ajustes para o evento ser criado') : '') + '</div>';
+  }
+  return h + '</div>';
+}
+function lPayloadDaDespesa(p) {
+  const F = S.F, A = lDados().agenda;
+  return { id: '', titulo: String(F.l_tit || '').trim() || ('Trocar: ' + p.desc), cat: L_DA_DESPESA[p.cat] || 'Casa', ultima: p.data, cada: Math.max(1, +F.l_cada || 1), un: F.l_un, fixa: '', antes: A.antes, agenda: !!F.l_ag, obs: '', despesa_id: p.id || '' };
+}
+
+/* Ajustes: Google Agenda */
+function lAjustes() {
+  const A = lDados().agenda;
+  let h = '<section class="card" id="lAgCard"><h2>Lembretes e Google Agenda</h2>' +
+    '<div class="seg seg2"><button data-act="lAgLig" data-v="0"' + (!A.ligada ? ' class="on"' : '') + '>Desligado</button><button data-act="lAgLig" data-v="1"' + (A.ligada ? ' class="on"' : '') + '>Ligado</button></div>';
+  if (A.ligada) {
+    h += '<div class="sub" style="margin:2px 2px 14px">Os eventos vão para a agenda <b>' + esc(A.nome) + '</b>, criada pelo próprio app. As suas outras agendas não são mexidas.</div>' +
+      '<div class="fld"><label>Horário do aviso</label>' + chipsHtml(L_HORAS.map(function (x) { return [String(x), x + 'h']; }), String(A.hora), 'lAgHora') + '</div>' +
+      '<div class="fld"><label>Avisar antes (padrão para lembretes novos)</label>' + chipsHtml(L_ANTES.map(function (a) { return [String(a[0]), a[1]]; }), String(A.antes), 'lAgAntes') + '</div>' +
+      '<div class="fld"><label>Levar também para a agenda</label><div class="chips">' +
+      '<button class="chip' + (A.carro ? ' on' : '') + '" data-act="lAgInc" data-v="carro">🚗 Carro (trocas por tempo e documentos)</button>' +
+      '<button class="chip' + (A.caes ? ' on' : '') + '" data-act="lAgInc" data-v="caes">🐶 Cachorros</button></div></div>' +
+      (A.erro ? '<div class="sub" style="margin:0 2px 12px;color:var(--red)">⚠️ ' + esc(A.erro) + '</div>' : '') +
+      '<button class="btn sec" data-act="lAgSync">🔄 Atualizar a agenda agora</button>' +
+      '<div style="color:var(--muted);font-size:12.5px;margin-top:10px">' + (A.sinc ? 'Última atualização: ' + esc(dataBR(A.sinc.slice(0, 10))) + ' às ' + esc(A.sinc.slice(11, 16)) + '. ' : '') +
+      'O app atualiza a agenda sozinho todo dia de manhã e sempre que você salva um lembrete.' + (NO_APPS_SCRIPT ? ' Nesta prévia nada vai para a sua agenda.' : '') + '</div>';
+  } else h += '<div class="sub" style="margin:2px 2px 0">Ligado, cada lembrete marcado vira um evento na data, no horário que você escolher, com aviso no celular pelo app Google Agenda. Na primeira vez o Google pede permissão para o app usar a agenda.</div>';
+  return h + '</section>';
+}
+function lSalvarAgenda(mud) {
+  const A = Object.assign({}, lDados().agenda, mud);
+  return api('lembSalvarAgenda', { ligada: !!A.ligada, hora: +A.hora, antes: +A.antes, carro: !!A.carro, caes: !!A.caes })
+    .then(function (d) { receber(d); toast(mud.ligada === true ? 'Google Agenda ligado ✓' : mud.ligada === false ? 'Google Agenda desligado' : 'Ajuste salvo'); })
+    .catch(function (e) { toast(e.message || 'Não deu para salvar.', true); });
+}
+
+/* Ligações com o resto do app */
+G_SVG.lembretes = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+G_MAIS.unshift(['lembretes', 'Lembretes']);
+const _desenharFormLemb = desenharForm;
+desenharForm = function () {
+  if (S.F && L_KINDS[S.F.kind]) { document.getElementById('sheet').innerHTML = lFormHtml(); return; }
+  _desenharFormLemb();
+  if (S.F && S.F.kind === 'd') {
+    const obs = document.querySelector('#sheet textarea[data-f="obs"]');
+    if (obs && obs.closest('.fld')) obs.closest('.fld').insertAdjacentHTML('beforebegin', lBlocoDespesa());
+  }
+};
+const _telaMaisLemb = telaMais;
+telaMais = function () { const h = _telaMaisLemb(), m = '<section class="card"><h2>Dados</h2>'; return h.indexOf(m) >= 0 ? h.replace(m, lAjustes() + m) : h + lAjustes(); };
+const _receberCarroLemb = receberCarro;
+receberCarro = function (c) { _receberCarroLemb(c); if (S.view === 'lembretes' || S.view === 'inicio') render(); };
+const _salvarLemb = ACT.salvar, _excluirLemb = ACT.excluir, _novoLemb = ACT.novo;
+Object.assign(ACT, {
+  salvar: function () {
+    if (S.salvando || !S.F) return;
+    if (L_KINDS[S.F.kind]) {
+      const p = lPayload(), e = lValidar(p);
+      if (e) return toast(e, true);
+      if (S.F.kind === 'lf') return executar('lembFeito', [p], p.despesa ? 'Feito ✓ Despesa lançada' : 'Feito ✓');
+      return executar('lembSalvar', [p], S.F.id ? 'Lembrete salvo' : 'Lembrete criado ✓');
+    }
+    if (S.F.kind === 'd' && S.F.l_on) {
+      const p = payloadForm(), e = validarForm(p);
+      if (e) return toast(e, true);
+      return executar('salvarDespesaComLembrete', [p, lPayloadDaDespesa(p)], 'Lançamento e lembrete salvos ✓');
+    }
+    return _salvarLemb.apply(null, arguments);
+  },
+  excluir: function (el) {
+    if (S.F && L_KINDS[S.F.kind]) {
+      if (S.salvando) return;
+      if (!el.classList.contains('armed')) { const t = el.textContent; el.classList.add('armed'); el.textContent = 'Toque de novo para confirmar'; setTimeout(function () { if (document.body.contains(el)) { el.classList.remove('armed'); el.textContent = t; } }, 3500); return; }
+      return executar('lembExcluir', [S.F.id], 'Lembrete excluído');
+    }
+    return _excluirLemb.apply(null, arguments);
+  },
+  novo: function () { if (S.dados && S.view === 'lembretes') return lAbrirForm(); return _novoLemb.apply(null, arguments); },
+  lFiltro: function (el) { S.lfiltro = el.dataset.v; render(); },
+  lConc: function () { S.lconc = !S.lconc; render(); },
+  lNovo: function () { lAbrirForm(); },
+  lAbrir: function (el) { const l = lAchar(el.dataset.id); if (l) lAbrirForm(l); },
+  lCarro: function (el) { S.cvid = el.dataset.v; const ref = cAchar(el.dataset.k, el.dataset.id); if (ref) abrirCarroForm(el.dataset.k, ref); },
+  lBanho: function (el) { S.kcao = el.dataset.id; kAbrirForm('kr', null, 'Banho'); },
+  lDespAbrir: function (el) { const d = lDespesa(el.dataset.id); if (d) abrirForm('d', d); },
+  lCat: function (el) { S.F.cat = el.dataset.v; desenharForm(); },
+  lModo: function (el) { S.F.modo = el.dataset.v; if (S.F.modo === 'uma' && !S.F.fixa) S.F.fixa = lProxForm(Object.assign({}, S.F, { modo: 'rep' })) || S.dados.hoje; desenharForm(); },
+  lPasso: function (el) { S.F.cada = Math.min(365, Math.max(1, (+S.F.cada || 1) + (+el.dataset.d))); desenharForm(); },
+  lUn: function (el) { S.F.un = el.dataset.v; desenharForm(); },
+  lAntes: function (el) { S.F.antes = +el.dataset.v; desenharForm(); },
+  lAg: function (el) { S.F.agenda = el.dataset.v === '1'; desenharForm(); },
+  lFeito: function () {
+    const l = lAchar(S.F.id); if (!l) return;
+    const d = lDespesa(l.despesa_id) || lDespesa(((l.hist || []).slice(-1)[0] || {}).despesa_id);
+    S.F = { kind: 'lf', id: l.id, titulo: l.titulo, data: S.dados.hoje, lancar: !!d, cents: d ? Math.round(d.valor * 100) : 0, cat: d ? d.cat : '', sub: d ? d.sub : '',
+      resp: d ? d.resp : maisUsado(S.dados.despesas, 'resp', S.dados.config.responsaveis[0] || ''), forma: d ? d.forma : maisUsado(S.dados.despesas, 'forma', S.dados.config.formas[0] || ''), obs: '' };
+    desenharForm();
+  },
+  lLanc: function (el) { S.F.lancar = el.dataset.v === '1'; desenharForm(); },
+  lCatD: function (el) { if (S.F.cat !== el.dataset.v) { S.F.cat = el.dataset.v; S.F.sub = (S.dados.config.categorias[S.F.cat] || [])[0] || ''; } desenharForm(); },
+  lSubD: function (el) { S.F.sub = el.dataset.v; desenharForm(); },
+  lRespD: function (el) { S.F.resp = el.dataset.v; desenharForm(); },
+  lFormaD: function (el) { S.F.forma = el.dataset.v; desenharForm(); },
+  lDOn: function (el) { S.F.l_on = el.dataset.v === '1'; if (S.F.l_on && S.F.l_cada == null) { S.F.l_cada = 6; S.F.l_un = 'm'; S.F.l_tit = ''; S.F.l_ag = !!lDados().agenda.ligada; } desenharForm(); },
+  lDPasso: function (el) { S.F.l_cada = Math.min(365, Math.max(1, (+S.F.l_cada || 1) + (+el.dataset.d))); desenharForm(); },
+  lDUn: function (el) { S.F.l_un = el.dataset.v; desenharForm(); },
+  lDAg: function (el) { S.F.l_ag = el.dataset.v === '1'; desenharForm(); },
+  lAgIr: function () { S.view = 'mais'; render(); setTimeout(function () { const c = document.getElementById('lAgCard'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); },
+  lAgLig: function (el) { lSalvarAgenda({ ligada: el.dataset.v === '1' }); },
+  lAgHora: function (el) { lSalvarAgenda({ hora: +el.dataset.v }); },
+  lAgAntes: function (el) { lSalvarAgenda({ antes: +el.dataset.v }); },
+  lAgInc: function (el) { const m = {}; m[el.dataset.v] = !lDados().agenda[el.dataset.v]; lSalvarAgenda(m); },
+  lAgSync: function (el) {
+    el.disabled = true; el.textContent = 'Atualizando…';
+    api('lembSincronizar').then(function (d) { receber(d); toast('Agenda atualizada ✓'); }).catch(function (e) { el.disabled = false; el.textContent = '🔄 Atualizar a agenda agora'; toast(e.message || 'Não deu para atualizar a agenda.', true); });
+  }
+});
+/* Mostra a data da próxima vez enquanto digita */
+document.addEventListener('input', function (e) {
+  if (!S.F || S.F.kind !== 'lr' || !e.target.dataset || ['ultima', 'fixa'].indexOf(e.target.dataset.f) < 0) return;
+  const t = document.getElementById('lProxTxt'); if (t) t.innerHTML = lProxTxt(S.F);
 });
 
 /* O app instalável não traz dados de exemplo: tudo vem da sua planilha. */
