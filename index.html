@@ -149,6 +149,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .ativo-tb td:last-child{text-align:right}
 .ativo-tb b{font-weight:650}
 .ativo-tb small{color:var(--muted);font-size:12px;display:block}
+.ativo-tb small.pos{color:var(--green)}.ativo-tb small.neg{color:var(--red)}
 .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;background:var(--card2);color:var(--muted);margin-left:6px}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi{background:var(--card2);border-radius:16px;padding:12px}
@@ -515,6 +516,8 @@ function somaK(l, k) { return l.reduce(function (s, a) { return s + (a[k] || 0);
 function sinal(v) { return (v > 0.004 ? '+' : v < -0.004 ? '−' : '') + brl(Math.abs(v)); }
 function pctS(v) { return (v > 0 ? '+' : '') + pct(v); }
 function cls(v) { return v < -0.004 ? 'neg' : 'pos'; }
+// Proventos: verde quando já cobrem a desvalorização (ou não há perda), vermelho enquanto não cobrem
+function clsProv(prov, luc) { return luc >= -0.004 || prov + luc >= -0.004 ? 'pos' : 'neg'; }
 function resumoPatri() {
   const p = S.dados.patri;
   const parcial = somaK(p.classes, 'atual'), investido = somaK(p.classes, 'investido');
@@ -739,7 +742,7 @@ function telaPatri() {
   h += '</section>';
 
   // Composição por classe
-  const cl = p.classes.filter(function (c) { return c.atual > 0.005 || c.investido > 0.005; }).map(function (c) { return { nome: c.nome, atual: c.atual, investido: c.investido, proventos: c.proventos }; });
+  const cl = p.classes.filter(function (c) { return c.atual > 0.005 || c.investido > 0.005; }).map(function (c) { return { nome: c.nome, atual: c.atual, investido: c.investido, proventos: c.proventos, bruto: c.bruto || 0, rendimentoTotal: c.rendimentoTotal || 0 }; });
   if (p.bruna > 0.005) cl.push({ nome: 'Bruna', atual: p.bruna, investido: p.bruna, proventos: 0 });
   cl.sort(function (a, b) { return b.atual - a.atual; });
   h += '<section class="card"><h2>Soma por classe <small>' + brl(r.total) + '</small></h2>';
@@ -754,9 +757,11 @@ function telaPatri() {
       }).join('') + '</div></div>';
     h += '<table class="ativo-tb" style="margin-top:8px">' + cl.map(function (x) {
       const luc = x.atual - x.investido;
+      if (x.nome === 'Reserva' && x.bruto > 0) return '<tr><td><b>Reserva</b><small>Total bruto ' + brl(x.bruto) + ' · Total líquido ' + brl(x.atual) + '</small></td>' +
+        '<td><b class="' + cls(x.rendimentoTotal) + '">' + sinal(x.rendimentoTotal) + '</b><small>rendimento total</small></td></tr>';
       return '<tr><td><b>' + esc(x.nome) + '</b><small>Investido ' + brl(x.investido) + '</small></td>' +
-        '<td><b class="' + cls(luc) + '">' + sinal(luc) + '</b><small>' + (x.proventos ? 'Proventos ' + brl(x.proventos) : (x.nome === 'Reserva' ? 'rendimento líquido' : '')) + '</small></td></tr>';
-    }).join('') + '<tr><td><b>Total</b><small>Investido ' + brl(r.investido + p.bruna) + '</small></td><td><b class="' + cls(r.valorizacao) + '">' + sinal(r.valorizacao) + '</b><small>Proventos ' + brl(r.proventos) + '</small></td></tr></table>';
+        '<td><b class="' + cls(luc) + '">' + sinal(luc) + '</b>' + (x.proventos ? '<small class="' + clsProv(x.proventos, luc) + '">Proventos ' + brl(x.proventos) + '</small>' : '<small>' + (x.nome === 'Reserva' ? 'rendimento líquido' : '') + '</small>') + '</td></tr>';
+    }).join('') + '<tr><td><b>Total</b><small>Investido ' + brl(r.investido + p.bruna) + '</small></td><td><b class="' + cls(r.valorizacao) + '">' + sinal(r.valorizacao) + '</b><small class="' + clsProv(r.proventos, r.valorizacao) + '">Proventos ' + brl(r.proventos) + '</small></td></tr></table>';
   }
   h += '</section>';
 
@@ -767,12 +772,12 @@ function telaPatri() {
     const tA = somaK(l, 'atual'), tI = somaK(l, 'investido');
     const nota = p.obs.filter(function (o) { return o.bloco === c; })[0];
     h += '<section class="card"><h2>' + (ICON_CLASSE[c] || '') + ' ' + esc(c) + ' <small>' + l.length + ' ativos · ' + brl(tA) + '</small></h2>' +
-      '<div class="sub">Investido ' + brl(tI) + ' · resultado <b class="' + cls(tA - tI) + '">' + sinal(tA - tI) + '</b> · proventos ' + brl(somaK(l, 'proventos')) + '</div>' +
+      '<div class="sub">Investido ' + brl(tI) + ' · resultado <b class="' + cls(tA - tI) + '">' + sinal(tA - tI) + '</b> · proventos <b class="' + clsProv(somaK(l, 'proventos'), tA - tI) + '">' + brl(somaK(l, 'proventos')) + '</b></div>' +
       (nota ? '<div class="sub">📝 ' + esc(nota.data + ' · ' + nota.texto) + '</div>' : '') +
       '<table class="ativo-tb">' + l.map(function (a) {
         const ext = a.classe === 'Exterior', cot = a.semCotacao ? '⚠️ sem cotação' : 'Cotação ' + (ext ? 'US$ ' + numFmt(a.cotacao) : brl(a.cotacao));
         return '<tr><td><b>' + esc(a.ativo) + '</b><small>' + numFmt(a.qtd, a.qtd % 1 ? null : 0) + ' cotas · PM ' + (ext ? 'US$ ' + numFmt(a.pm) : brl(a.pm)) + '</small><small>' + cot + '</small></td>' +
-          '<td><b>' + brl(a.atual) + '</b><small class="' + cls(a.lucro) + '">' + sinal(a.lucro) + ' (' + pctS(a.investido ? a.lucro / a.investido : 0) + ')</small><small>Proventos ' + brl(a.proventos) + '</small></td></tr>';
+          '<td><b>' + brl(a.atual) + '</b><small class="' + cls(a.lucro) + '">' + sinal(a.lucro) + ' (' + pctS(a.investido ? a.lucro / a.investido : 0) + ')</small><small class="' + clsProv(a.proventos, a.lucro) + '">Proventos ' + brl(a.proventos) + '</small></td></tr>';
       }).join('') + '</table></section>';
   });
 
@@ -822,7 +827,7 @@ function telaPatri() {
         '<span class="vl ' + (sai ? 'neg' : 'pos') + '">' + (sai ? '-' : '+') + brl(brlTot) + '</span></button>';
     }).join('') : '<div class="vazio">Nenhuma movimentação neste mês.</div>') + '</section>';
 
-  h += '<div class="nota">O valor do mês é calculado a cada lançamento e todo dia às 19h: ativos pelo custo, reserva com o rendimento líquido e Bruna. O mês só fecha quando você toca em Fechar.</div>';
+  h += '<div class="nota">O valor do mês é calculado a cada lançamento e todo dia às 19h: ativos pela cotação, reserva com o rendimento líquido e Bruna (o mesmo total da Soma por classe). O mês só fecha quando você toca em Fechar.</div>';
   return h;
 }
 
